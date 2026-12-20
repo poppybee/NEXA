@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEXA</title>
+<meta name="claude:search" content="NEXA is a relationship companion app that follows a couple's real timeline from the day they met, through chapters at one month, three months, one, three and five years and beyond. A slim, collapsible ask bar at the top of every page, marked AI, opens Juno, a friend-like chat companion that answers in a science-based or astrology-based voice. Early chapters bring must-know questions shown as a constellation, then date logging, then milestone anniversaries that unlock surprise ideas. You swipe between dreamy sky scenes, hold to send a light of warmth, swipe idea cards and drag glowing pillars. It looks like a soft, glowing game world with sunset gradients, clouds and floating light particles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:dark;--ink:#fffaf2;--soft:rgba(255,250,242,.82);--glass:rgba(48,40,104,.26);--glass2:rgba(255,255,255,.22);--edge:rgba(255,255,255,.28);--gold:#ffd98a;--orbA:#ffe7b0;--orbB:#bfe0ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#24305e}
+body{color:var(--ink);font:16px/1.55 Nunito,"PingFang SC",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;text-shadow:0 1px 10px rgba(40,30,90,.35);font-variant-numeric:lining-nums}
+input,textarea,select{user-select:text;-webkit-user-select:text}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+button.btn,.pill.on,nav.dots button.on,.toast,.orb,.soul .o,.track b,.tabs2 button.on{text-shadow:none}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+
+.realms{position:fixed;inset:0;z-index:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.realms::-webkit-scrollbar{display:none}
+.realm{flex:0 0 100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding:calc(18px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(110px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));scrollbar-width:none;position:relative}
+.realm::-webkit-scrollbar{display:none}
+.wrap{max-width:560px;margin:0 auto}
+.rt{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(36px,10vw,48px);line-height:1.05;margin:8px 0 4px;text-shadow:0 2px 24px rgba(255,200,140,.35)}
+.rs{color:var(--soft);margin:0 0 20px;font-size:15px}
+h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:24px;margin:30px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h3 small{font-family:Nunito,sans-serif;font-size:13px;color:var(--soft);font-weight:400}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:24px;padding:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.mute{color:var(--soft);font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+.pill{border:1px solid var(--edge);background:var(--glass);border-radius:99px;padding:8px 16px;min-height:40px;font-size:14px;color:var(--ink)}
+.pill.on{background:var(--ink);color:#3a3560;border-color:var(--ink);font-weight:700}
+.btn{border:0;background:linear-gradient(180deg,#fff6e0,#ffd98a);color:#4a3a28;border-radius:99px;padding:10px 22px;min-height:46px;font-weight:700;box-shadow:0 0 24px rgba(255,217,138,.45)}
+.btn:disabled{opacity:.6}
+.ghost{background:var(--glass2);color:var(--ink);box-shadow:none;border:1px solid var(--edge)}
+.field{width:100%;border:1px solid var(--edge);background:rgba(20,20,50,.25);border-radius:16px;padding:12px 14px;font-size:16px;min-height:48px;color:var(--ink)}
+.field::placeholder{color:rgba(255,250,242,.5)}
+textarea.field{min-height:84px;resize:vertical}
+select.field option{color:#222}
+input[type=date].field{color-scheme:dark}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;touch-action:pan-x}
+.chips>*{flex:none}
+.hello{font-size:15px;color:var(--soft)}
+
+/* two lights */
+.bond{position:relative;height:min(40vh,300px);margin:0;touch-action:none}
+.orb{position:absolute;top:44%;width:86px;height:86px;margin:-43px;border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:600;color:#4a3a5e;animation:float 6s ease-in-out infinite}
+.orb::before{content:"";position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(closest-side,var(--c) 0,transparent 100%);opacity:.55}
+.orb span{position:relative;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff 0,var(--c) 60%,var(--c2) 100%);box-shadow:0 0 30px var(--c),0 0 80px var(--c)}
+.orb.a{left:calc(50% - var(--gap,18%));--c:var(--orbA);--c2:#f5b98a}
+.orb.b{left:calc(50% + var(--gap,18%));--c:var(--orbB);--c2:#9db8f0;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-12px)}}
+.ring{position:absolute;left:50%;top:44%;width:190px;height:190px;margin:-95px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p,0)*1turn),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent 94%,#000 95%);mask:radial-gradient(closest-side,transparent 94%,#000 95%);opacity:calc(var(--p,0)*1.5);pointer-events:none}
+.days{text-align:center;margin-top:-30px;position:relative}
+.days .n{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(72px,22vw,104px);line-height:.95;text-shadow:0 0 40px rgba(255,230,180,.6)}
+.days .k{font-size:15px;color:var(--soft);letter-spacing:.04em}
+.hold-hint{text-align:center;font-size:13px;color:var(--soft);margin-top:8px}
+
+/* journey */
+.journey{margin-top:22px}
+.path{position:relative;height:74px;margin:0 14px}
+.path .line{position:absolute;left:0;right:0;top:22px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 6px,transparent 6px 12px)}
+.path .lit{position:absolute;left:0;top:21px;height:4px;border-radius:4px;background:linear-gradient(90deg,#fff6e0,var(--gold));box-shadow:0 0 14px var(--gold)}
+.node{position:absolute;top:10px;width:26px;height:26px;margin-left:-13px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(40,30,90,.5)}
+.node.on{background:radial-gradient(circle,#fff,var(--gold));border-color:#fff;box-shadow:0 0 16px var(--gold)}
+.node span{position:absolute;top:32px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;color:var(--soft);text-align:center;line-height:1.3}
+.node:first-child span{left:0;transform:none;text-align:left}
+.node:last-of-type span{left:auto;right:0;transform:none;text-align:right}
+.you{position:absolute;top:12px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.25),0 0 24px #fff;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(255,255,255,.08),0 0 30px #fff}}
+.chapter{margin-top:10px}
+.chapter b{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:500;display:block;line-height:1.15}
+
+.stars{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:none;touch-action:pan-x}
+.star{flex:0 0 auto;min-width:140px;max-width:210px;background:var(--glass);border:1px solid var(--edge);border-radius:20px;padding:12px 14px;position:relative}
+.star::before{content:"";position:absolute;top:-5px;left:16px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px var(--gold)}
+.star b{display:block;font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:500;line-height:1.1}
+.star span{font-size:13px;color:var(--soft)}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.glance button{border:1px solid var(--edge);background:var(--glass);border-radius:20px;padding:12px 8px;text-align:center;color:var(--ink)}
+.glance b{display:block;font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:500;line-height:1.1}
+.glance span{font-size:12px;color:var(--soft)}
+.focus{display:flex;gap:14px;align-items:center;width:100%;text-align:left;color:var(--ink);background:linear-gradient(120deg,rgba(255,240,200,.28),rgba(60,40,120,.28));border:1px solid var(--edge);border-radius:24px;padding:16px}
+.focus i{flex:none;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#fff,var(--gold) 60%,transparent 72%);box-shadow:0 0 24px var(--gold)}
+.focus b{display:block;font-size:17px}
+.focus span{font-size:14px;color:var(--soft)}
+
+/* deck */
+.deck{position:relative;height:200px;margin-top:4px}
+.card{position:absolute;inset:0;border-radius:28px;padding:22px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(56,40,112,.38));border:1px solid var(--edge);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);touch-action:pan-y;cursor:grab;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.card.back{transform:scale(.94) translateY(12px);opacity:.5;pointer-events:none}
+.card.drag{transition:none}
+.card .lbl{font-size:12px;color:var(--gold);letter-spacing:.06em;margin-bottom:6px}
+.card p{margin:0;font-family:"Cormorant Garamond",serif;font-size:25px;line-height:1.25;font-weight:500}
+.card .sw{position:absolute;bottom:14px;left:22px;right:22px;display:flex;justify-content:space-between;font-size:12px;color:var(--soft)}
+.deckbtns{display:flex;justify-content:center;gap:14px;margin-top:12px}
+.deckbtns button{width:56px;height:56px;border-radius:50%;border:1px solid var(--edge);background:var(--glass);font-size:22px;color:var(--ink)}
+.deckbtns button.yes{background:linear-gradient(180deg,#fff6e0,#ffd98a);color:#4a3a28;border:0;box-shadow:0 0 22px rgba(255,217,138,.5)}
+
+/* lanterns */
+.lanterns{display:grid;gap:10px}
+.lantern{display:flex;align-items:center;gap:14px;background:var(--glass);border:1px solid var(--edge);border-radius:22px;padding:12px 14px;text-align:left;width:100%;color:var(--ink)}
+.lantern i{flex:none;width:34px;height:44px;border-radius:12px 12px 16px 16px;background:radial-gradient(circle at 50% 60%,#fff6d8,#ffc76b 55%,#e8954a);box-shadow:0 0 18px rgba(255,200,110,.8);animation:flick 3s ease-in-out infinite}
+.lantern.done i{background:radial-gradient(circle at 50% 60%,#fff,#cfe2ff 60%,#8fa8e8);box-shadow:0 0 14px rgba(190,215,255,.7);animation:none}
+.lantern.gift i{border-radius:10px;background:radial-gradient(circle at 50% 40%,#fff,#ffe3a8 50%,#f0b070);width:38px;height:38px}
+.lantern b{display:block}
+.lantern span{font-size:13px;color:var(--soft)}
+@keyframes flick{50%{opacity:.85}}
+.inline{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.inline .field{flex:1 1 160px}
+.empty{color:var(--soft);font-size:14px;text-align:center;padding:16px;border:1px dashed var(--edge);border-radius:20px;background:var(--glass)}
+
+/* constellation */
+.tabs2{display:flex;background:var(--glass);border:1px solid var(--edge);border-radius:99px;padding:3px;width:max-content;max-width:100%}
+.tabs2 button{border:0;background:none;color:var(--soft);padding:8px 16px;border-radius:99px;min-height:40px;font-size:14px}
+.tabs2 button.on{background:var(--ink);color:#3a3560;font-weight:700}
+.sky-map{position:relative;margin-top:12px}
+.sky-map svg{width:100%;height:auto;display:block}
+.sky-map .st{cursor:pointer}
+.sky-map .st:focus{outline:none}
+.sky-map .st:focus-visible circle.hit{stroke:var(--gold);stroke-width:2}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.prog b{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:500;line-height:1;white-space:nowrap;flex:none}
+.qlist{display:grid;gap:8px}
+.q{display:flex;gap:12px;align-items:center;width:100%;text-align:left;color:var(--ink);background:var(--glass);border:1px solid var(--edge);border-radius:18px;padding:12px 14px}
+.q i{flex:none;width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7)}
+.q i.h{background:linear-gradient(90deg,#fff 50%,transparent 50%)}
+.q i.f{background:#fff;box-shadow:0 0 10px var(--gold);border-color:#fff}
+.q span{flex:1}
+.q small{color:var(--soft);font-size:12px}
+
+/* pillars */
+.pillars{display:flex;justify-content:center;gap:clamp(16px,6vw,36px);padding:10px 0 4px}
+.pillar{display:flex;flex-direction:column;align-items:center;gap:8px}
+.track{width:58px;height:190px;border-radius:30px;background:rgba(20,20,60,.25);border:1px solid var(--edge);position:relative;overflow:hidden;touch-action:none;cursor:ns-resize}
+.track i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--v,3)*20%);background:linear-gradient(0deg,rgba(255,217,138,.5),#fff6e0);box-shadow:0 0 30px rgba(255,230,170,.8);border-radius:30px;transition:height .15s}
+.track b{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#4a3a28;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;z-index:1}
+.pillar span{font-size:13px;color:var(--soft)}
+.trend{display:flex;gap:6px;justify-content:center;align-items:flex-end;height:40px;margin-top:8px}
+.trend i{width:8px;border-radius:4px;background:var(--gold);opacity:.8;box-shadow:0 0 8px var(--gold)}
+
+/* jar */
+.jar{position:relative;width:150px;height:180px;margin:0 auto;cursor:pointer;border:0;background:none;padding:0;display:block}
+.jar svg{width:100%;height:100%}
+.jar.shake{animation:shake .5s}
+@keyframes shake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.reveal{text-align:center;font-family:"Cormorant Garamond",serif;font-size:22px;min-height:30px;margin:8px 0 0}
+
+.medals{display:flex;gap:12px;overflow-x:auto;padding:8px 2px 10px;scrollbar-width:none;touch-action:pan-x}
+.medal{flex:none;width:96px;border:0;background:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;padding:0}
+.medal i{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;border:2px dashed rgba(255,255,255,.55);background:rgba(30,24,70,.35);color:var(--soft)}
+.medal.open i{border:0;color:#4a3a28;background:radial-gradient(circle at 35% 30%,#fff,var(--gold) 70%);box-shadow:0 0 26px var(--gold);text-shadow:none}
+.medal.sel i{outline:3px solid #fff;outline-offset:4px}
+.medal b{font-size:13px;line-height:1.2;text-align:center}
+.medal span{font-size:12px;color:var(--soft);text-align:center;line-height:1.2}
+.seal{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:24px;text-align:center;background:rgba(20,16,60,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.seal .lock{width:90px;height:90px;margin:0 auto 14px;border-radius:50%;border:2px dashed rgba(255,255,255,.6);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:30px}
+.seal b{font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:500;display:block;line-height:1.1}
+.seal p{color:var(--soft);margin:8px 0 18px}
+
+/* souls */
+.soul{display:flex;gap:14px;align-items:center;width:100%;text-align:left;color:var(--ink);background:var(--glass);border:1px solid var(--edge);border-radius:26px;padding:16px;margin-bottom:12px}
+.soul .o{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;color:#4a3a5e;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 65%);box-shadow:0 0 24px var(--c)}
+.soul b{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:500;display:block;line-height:1.1}
+.soul .meta{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.shards{display:flex;flex-wrap:wrap;gap:8px}
+.shard{display:inline-flex;align-items:center;gap:6px;background:var(--glass);border:1px solid var(--edge);border-radius:16px;padding:7px 6px 7px 12px;font-size:14px;max-width:100%}
+.shard em{font-style:normal;font-size:11px;color:var(--gold)}
+.shard span{overflow-wrap:anywhere}
+.x{border:0;background:none;color:var(--soft);min-width:32px;min-height:32px;border-radius:50%;font-size:18px;line-height:1}
+.qa{display:grid;gap:8px}
+.qa div{background:var(--glass);border:1px solid var(--edge);border-radius:18px;padding:12px 14px}
+.qa b{display:block;font-size:14px;color:var(--gold);font-weight:600;margin-bottom:4px}
+.qa p{margin:0;font-size:15px;overflow-wrap:anywhere}
+.qa p em{font-style:normal;color:var(--soft);font-size:13px;margin-right:6px}
+.answer{white-space:pre-wrap;line-height:1.75;font-size:16px}
+
+nav.dots{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:center;padding:0 12px calc(14px + env(safe-area-inset-bottom,0px))}
+nav.dots div{display:flex;gap:0;background:rgba(20,22,60,.38);border:1px solid var(--edge);border-radius:99px;padding:5px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);max-width:100%}
+nav.dots button{border:0;background:none;color:var(--soft);border-radius:99px;min-height:44px;min-width:40px;padding:0 10px;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px}
+nav.dots button i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+nav.dots button.lk i{background:none;border:1px solid currentColor}
+nav.dots button span{display:none}
+nav.dots button.on{color:#3a3560;background:var(--ink);font-weight:700}
+nav.dots button.on span{display:inline}
+nav.dots button.on i{background:var(--gold);box-shadow:0 0 8px var(--gold);border:0}
+
+dialog{border:0;border-radius:30px 30px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));width:100%;max-width:600px;margin:auto auto 0;color:var(--ink);max-height:92%;overflow:auto;background:linear-gradient(180deg,rgba(70,70,140,.9),rgba(40,40,90,.96));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--edge)}
+dialog::backdrop{background:rgba(10,10,40,.45)}
+dialog h4{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500;margin:0 0 6px;line-height:1.15}
+dialog label{display:block;margin:14px 0 5px;font-size:13px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatches button{width:40px;height:40px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 12px currentColor}
+.swatches button.on{border-color:#fff}
+.rate{display:flex;gap:6px}
+.rate button{border:0;background:var(--glass);width:46px;height:46px;border-radius:50%;font-size:20px;color:var(--soft)}
+.rate button.on{color:#4a3a28;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);background:rgba(255,250,242,.95);color:#3a3560;padding:10px 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:9;box-shadow:0 0 30px rgba(255,230,170,.6);max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Juno: ask bar + chat sheet */
+.askwrap{position:fixed;z-index:5;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(360px,calc(100% - 32px));display:flex;gap:6px;align-items:center}
+.askwrap.min{left:auto;right:12px;transform:none;width:auto}
+.askbar{flex:1;height:36px;display:flex;align-items:center;gap:9px;padding:0 12px 0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(40,30,96,.24);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--soft);font-size:13px;text-align:left;opacity:.9}
+.askbar i{flex:none;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px rgba(255,226,160,.85);animation:breathe 2.8s ease-in-out infinite}
+.askbar span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.askbar em{font-style:normal;color:var(--ink);font-weight:700}
+.ai{flex:none;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;line-height:1;padding:3px 5px;border-radius:6px;border:1px solid rgba(255,255,255,.5);color:var(--ink);text-shadow:none}
+.fold{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(40,30,96,.2);color:var(--soft);font-size:14px;line-height:1;padding:0}
+.askwrap.min .askbar{flex:none;padding:0 10px;height:32px}
+.askwrap.min .askbar span,.askwrap.min .fold{display:none}
+body.bar .realm{padding-top:calc(58px + env(safe-area-inset-top,0px))}
+.mira .foot{font-size:12px;color:var(--soft);margin-top:8px;text-align:center}
+@keyframes breathe{50%{transform:scale(1.5);opacity:.55}}
+.mira{position:fixed;z-index:7;left:0;right:0;bottom:0;margin:0 auto;max-width:600px;height:min(86%,760px);display:flex;flex-direction:column;border-radius:30px 30px 0 0;background:linear-gradient(180deg,rgba(60,56,130,.92),rgba(26,24,70,.97));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--edge);padding:16px 18px calc(14px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);user-select:text;-webkit-user-select:text}
+.mira.open{transform:none}
+.mira-veil{position:fixed;inset:0;z-index:6;background:rgba(10,10,40,.4);opacity:0;pointer-events:none;transition:opacity .3s}
+.mira-veil.open{opacity:1;pointer-events:auto}
+.mira header{display:flex;align-items:center;gap:12px}
+.mira header .o{width:44px;height:44px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fff,#ffe7b0 45%,#c9b6ff);box-shadow:0 0 20px rgba(255,230,180,.8)}
+.mira header b{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:500;display:block;line-height:1}
+.mira header span{font-size:13px;color:var(--soft)}
+.modes{display:flex;background:var(--glass);border:1px solid var(--edge);border-radius:99px;padding:3px;margin-top:12px;width:max-content}
+.modes button{border:0;background:none;color:var(--soft);border-radius:99px;padding:6px 14px;min-height:38px;font-size:14px}
+.modes button.on{background:var(--ink);color:#3a3560;font-weight:700;text-shadow:none}
+.log{flex:1;overflow-y:auto;margin:12px 0 8px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none}
+.msg{max-width:88%;padding:10px 14px;border-radius:20px;white-space:pre-wrap;line-height:1.65;overflow-wrap:anywhere}
+.msg.u{align-self:flex-end;background:rgba(255,246,224,.92);color:#3a3560;border-bottom-right-radius:6px;text-shadow:none}
+.msg.a{align-self:flex-start;background:var(--glass);border:1px solid var(--edge);border-bottom-left-radius:6px}
+.msg.a.myst{background:linear-gradient(160deg,rgba(150,120,230,.3),rgba(40,30,90,.4))}
+.hello-m{color:var(--soft);font-size:15px;line-height:1.6}
+.mira .chips{padding-bottom:6px}
+.mira .send{display:flex;gap:8px;align-items:flex-end}
+.mira .send textarea{flex:1;min-height:48px;max-height:120px;resize:none}
+.mira .send .btn{flex:none}
+.mira .x{position:absolute;right:12px;top:12px;font-size:24px;min-width:44px;min-height:44px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.gear{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(40,30,96,.2);color:var(--soft);padding:0;display:grid;place-items:center}
+.gear svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.settings{height:min(92%,820px)}
+.setscroll{overflow-y:auto;flex:1;margin:4px -4px 0;padding:0 4px 8px}
+.sgroup{background:rgba(255,255,255,.07);border:1px solid var(--edge);border-radius:20px;margin:14px 0;overflow:hidden}
+.sh{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding:12px 16px 4px}
+html.zh .sh{letter-spacing:.2em}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:8px 16px;border:0;border-top:1px solid rgba(255,255,255,.07);background:none;color:var(--ink);font-size:15px;text-align:left}
+.sh+.srow{border-top:0}
+.srow.link2:not(:disabled):active{background:rgba(255,255,255,.08)}
+.srow:disabled{opacity:.55}
+.srow.danger{color:#ffd9a8}
+.field.slim{width:auto;min-height:38px;padding:6px 10px;font-size:14px}
+.switch{appearance:none;-webkit-appearance:none;flex:none;width:48px;height:28px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;transition:background .2s;margin:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch:checked{background:linear-gradient(90deg,#ffe7b0,#ffd98a)}
+.switch:checked::after{transform:translateX(20px)}
+html.zh body{font-family:Nunito,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+html.zh .rt,html.zh h3,html.zh .chapter b,html.zh .mira header b{font-family:"Songti SC","Noto Serif SC","Cormorant Garamond",serif}
+html.zh .rt{font-size:clamp(32px,9vw,42px);letter-spacing:.06em}
+.who{position:fixed;z-index:5;left:50%;transform:translateX(-50%);top:calc(52px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:7px;height:28px;padding:0 12px 0 6px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:rgba(30,24,80,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--soft);font-size:12px;white-space:nowrap;max-width:calc(100% - 120px)}
+.who i{flex:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c,#bfe0ff) 65%);box-shadow:0 0 8px var(--c,#bfe0ff);font-style:normal;font-size:10px;font-weight:700;color:#4a3a5e;display:grid;place-items:center;text-shadow:none}
+.who b{color:var(--ink);font-weight:700}
+.who span{overflow:hidden;text-overflow:ellipsis}
+body:not(.bar) .who{top:calc(12px + env(safe-area-inset-top,0px));left:14px;transform:none}
+body .realm{padding-top:calc(50px + env(safe-area-inset-top,0px))}
+body.bar .realm{padding-top:calc(90px + env(safe-area-inset-top,0px))}
+.people{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:none;margin-bottom:6px}
+.person{flex:none;width:92px;border:1px solid var(--edge);background:var(--glass);border-radius:22px;padding:12px 6px 10px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .25s}
+.person .o{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;color:#4a3a5e;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 65%);box-shadow:0 0 16px var(--c);text-shadow:none}
+.person b{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.person span{font-size:11px;color:var(--soft);text-align:center;line-height:1.25}
+.person.on{border-color:var(--gold);background:rgba(255,217,138,.16);box-shadow:0 0 22px rgba(255,217,138,.3);transform:translateY(-2px)}
+.person.add .o{background:none;border:1.5px dashed rgba(255,255,255,.55);box-shadow:none;color:var(--ink);font-family:Nunito,sans-serif;font-size:24px;font-weight:400}
+.person.add .lock{font-size:10px;color:#3a3560;background:var(--gold);border-radius:99px;padding:1px 7px;font-weight:700;text-shadow:none}
+.plus{height:auto;max-height:92%;overflow-y:auto;text-align:center}
+.plus .halo{width:84px;height:84px;margin:18px auto 6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffe7b0 45%,#c9b6ff);box-shadow:0 0 50px rgba(255,220,160,.8),0 0 0 14px rgba(255,255,255,.05),0 0 0 30px rgba(255,255,255,.03);animation:float 6s ease-in-out infinite}
+.plus h2{margin:14px 0 2px}
+.plus .price{font-family:"Cormorant Garamond",serif;font-size:52px;line-height:1;margin:18px 0 0}
+.plus .price small{font-family:Nunito,sans-serif;font-size:15px;color:var(--soft)}
+.plus ul{list-style:none;padding:0;margin:18px 0;text-align:left}
+.plus li{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-top:1px solid rgba(255,255,255,.08);font-size:15px}
+.plus li:before{content:"✦";color:var(--gold);flex:none}
+.plus .btn{width:100%}
+.plus .fine{font-size:12px;color:var(--soft);margin:10px 0 0}
+.gear{position:fixed;z-index:6;top:calc(14px + env(safe-area-inset-top,0px));right:10px;width:30px;height:30px;border:0;background:none;opacity:.55;color:var(--ink)}
+.gear:hover,.gear:focus-visible{opacity:.9}
+.gear svg{width:17px;height:17px}
+.askwrap{width:min(340px,calc(100% - 96px))}
+.askwrap.min{right:46px}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main class="realms" id="realms">
+  <!-- 0 Today -->
+  <section class="realm" data-r="0"><div class="wrap">
+    <div class="hello" id="hello"></div>
+    <div class="bond" id="bond">
+      <div class="ring" id="bondRing"></div>
+      <div class="orb a"><span id="orbMe"></span></div>
+      <div class="orb b"><span id="orbTa"></span></div>
+    </div>
+    <div class="days"><div class="n" id="dayN"></div><div class="k" id="dayK"></div></div>
+    <div class="hold-hint" data-t="holdHint"></div>
+
+    <div class="glass" id="beginCard" style="margin-top:20px" hidden>
+      <b class="serif" style="font-size:24px;display:block" data-t="beginT"></b>
+      <p class="mute" style="margin:4px 0 0" data-t="beginS"></p>
+      <div class="inline"><input class="field" type="date" id="beginDate"><input class="field" id="beginName" data-ph="theirName"><button class="btn" id="beginGo" data-t="begin"></button></div>
+    </div>
+
+    <div class="journey glass" id="journey">
+      <div class="path" id="path"></div>
+      <div class="chapter"><b id="chapT"></b><span class="mute" id="chapS"></span></div>
+    </div>
+
+    <h3 data-t="nowT"></h3>
+    <button class="focus" id="focus"><i></i><div class="grow"><b id="focusT"></b><span id="focusS"></span></div></button>
+    <h3 data-t="horizonT"></h3>
+    <div class="stars" id="horizon"></div>
+    <h3 data-t="glanceT"></h3>
+    <div class="glance" id="glance"></div>
+    <h3><span data-t="whisperT"></span><small data-t="whisperS"></small></h3>
+    <div class="deck" id="whisperDeck"></div>
+  </div></section>
+
+  <!-- 1 Know -->
+  <section class="realm" data-r="1"><div class="wrap">
+    <h2 class="rt" data-t="knowT"></h2>
+    <p class="rs" data-t="knowS"></p>
+    <div class="tabs2" id="qTabs"><button data-tier="0" data-t="tier0"></button><button data-tier="1" data-t="tier1"></button></div>
+    <div class="sky-map" id="skyMap"></div>
+    <div class="prog"><b id="qProg"></b><span class="mute" id="qProgS"></span></div>
+    <div class="qlist" id="qList"></div>
+  </div></section>
+
+  <!-- 2 Dates -->
+  <section class="realm" data-r="2"><div class="wrap">
+    <h2 class="rt" data-t="datesT"></h2>
+    <p class="rs" id="dateSub"></p>
+    <div class="deck" id="ideaDeck" style="height:210px"></div>
+    <div class="deckbtns"><button id="ideaNo" data-al="pass">✕</button><button class="yes" id="ideaYes" data-al="plan">✦</button></div>
+    <div class="inline"><input class="field" id="customDate" data-ph="ownPlan" enterkeyhint="done"><button class="btn" id="customAdd" data-t="add"></button></div>
+    <h3><span data-t="lanternsT"></span><small data-t="lanternsS"></small></h3>
+    <div class="lanterns" id="planned"></div>
+    <h3><span data-t="logT"></span><small id="logS"></small></h3>
+    <div class="lanterns" id="memories"></div>
+  </div></section>
+
+  <!-- 3 Bond -->
+  <section class="realm" data-r="3"><div class="wrap">
+    <h2 class="rt" id="bondT"></h2>
+    <p class="rs" id="bondSub"></p>
+    <div class="glass">
+      <div class="pillars" id="pillars"></div>
+      <div class="trend" id="trend"></div>
+      <input class="field" id="ciGood" data-ph="ciGood" style="margin-top:14px">
+      <input class="field" id="ciNeed" data-ph="ciNeed" style="margin-top:8px">
+      <div class="row" style="margin-top:12px;justify-content:center"><button class="btn" id="ciSave" data-t="keepThis"></button></div>
+    </div>
+    <div class="lanterns" id="ciList" style="margin-top:12px"></div>
+    <h3><span data-t="jarT"></span><small data-t="jarS"></small></h3>
+    <button class="jar" id="jar" data-al="jar"><svg viewBox="0 0 150 180" id="jarSvg"></svg></button>
+    <p class="reveal" id="reveal"></p>
+    <div class="inline"><input class="field" id="thankIn" data-ph="thankIn" enterkeyhint="send"><button class="btn" id="thankAdd" data-t="drop"></button></div>
+  </div></section>
+
+  <!-- 4 Celebrate -->
+  <section class="realm" data-r="4"><div class="wrap">
+    <h2 class="rt" data-t="celT"></h2>
+    <p class="rs" data-t="celS"></p>
+    <div class="medals" id="medals"></div>
+    <div class="glass" id="nudge" style="margin:14px 0"></div>
+    <div class="deck" id="surpriseDeck" style="height:200px"></div>
+    <div class="deckbtns"><button id="surNo" data-al="pass">✕</button><button class="yes" id="surYes" data-al="plan">✦</button></div>
+    <h3><span data-t="surT"></span><small data-t="surS"></small></h3>
+    <div class="lanterns" id="surprises"></div>
+    <h3 data-t="daysT"></h3>
+    <div class="lanterns" id="days"></div>
+    <div class="inline"><input class="field" id="dayT" data-ph="dayT"><input class="field" type="date" id="dayD" style="flex:0 1 160px"><button class="btn" id="dayAdd" data-t="add"></button></div>
+  </div></section>
+
+  <!-- 5 Us -->
+  <section class="realm" data-r="5"><div class="wrap">
+    <h2 class="rt" data-t="soulsT"></h2>
+    <p class="rs" data-t="soulsS"></p>
+    <h3 style="margin-top:4px"><span data-t="peopleT"></span><small id="peopleS"></small></h3>
+    <div class="people" id="people"></div>
+    <button class="soul" data-edit="me" id="soulMe"></button>
+    <button class="soul" data-edit="ta" id="soulTa"></button>
+    <h3><span data-t="sharedT"></span><small id="qaS"></small></h3>
+    <div class="qa" id="qaList"></div>
+    <h3 id="shardT"></h3>
+    <div class="chips" id="catChips"></div>
+    <div class="inline" style="margin:0 0 12px"><input class="field" id="noteIn" data-ph="noteIn" enterkeyhint="done"><button class="btn" id="noteAdd" data-t="keep"></button></div>
+    <div class="shards" id="shards"></div>
+  </div></section>
+</main>
+
+<nav class="dots" id="dots"><div id="dotsIn"></div></nav>
+
+<button class="who" id="who" data-go="5"></button>
+<button class="gear" id="gear" data-al="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+<div class="askwrap" id="askwrap">
+  <button class="askbar" id="fab"><i></i><span id="fabS"></span><b class="ai" data-tt="aiMade">AI</b></button>
+  <button class="fold" id="fold" data-al="hideBar">⌃</button>
+</div>
+
+<div class="mira-veil" id="miraVeil"></div>
+<section class="mira" id="mira" aria-hidden="true">
+  <button class="x" id="miraX" data-al="close">×</button>
+  <header><i class="o"></i><div class="grow"><b>Juno <i class="ai" style="vertical-align:middle;font-size:11px">AI</i></b><span data-t="junoTag"></span></div></header>
+  <div class="row" style="margin-top:12px;gap:8px"><div class="modes" role="group" style="margin:0"><button data-mode="scholar" data-t="science"></button><button data-mode="mystic" data-t="stars"></button></div></div>
+  <div class="log" id="miraLog"></div>
+  <div class="chips" id="miraChips"></div>
+  <div class="send"><textarea class="field" id="miraQ" rows="1" data-ph="askPh"></textarea><button class="btn" id="miraGo" data-t="ask"></button></div>
+  <p class="foot" data-t="junoFoot"></p>
+</section>
+
+<!-- Settings -->
+<section class="mira settings" id="settings" aria-hidden="true">
+  <button class="x" id="setX" data-al="close">×</button>
+  <h2 class="rt" style="margin-top:4px" data-t="setT"></h2>
+  <div class="setscroll">
+    <div class="sgroup"><div class="sh" data-t="sLang"></div>
+      <div class="srow"><span data-t="sLangL"></span><div class="modes" style="margin:0"><button data-lang="en">English</button><button data-lang="zh">中文</button></div></div>
+    </div>
+    <div class="sgroup"><div class="sh" data-t="sStory"></div>
+      <div class="srow"><label for="setMet" data-t="sMet"></label><input class="field slim" type="date" id="setMet"></div>
+      <div class="srow"><span data-t="sChapter"></span><span class="mute" id="setChap"></span></div>
+      <button class="srow link2" data-edit="me"><span data-t="sEditMe"></span><span>›</span></button>
+      <button class="srow link2" data-edit="ta"><span data-t="sEditTa"></span><span>›</span></button>
+    </div>
+    <div class="sgroup"><div class="sh">Juno <i class="ai">AI</i></div>
+      <div class="srow"><span data-t="sStyle"></span><div class="modes" style="margin:0"><button data-mode="scholar" data-t="science"></button><button data-mode="mystic" data-t="stars"></button></div></div>
+      <div class="srow"><label for="setBar" data-t="sBar"></label><input type="checkbox" class="switch" id="setBar"></div>
+      <div class="srow"><span class="mute" data-t="sJunoNote"></span></div>
+    </div>
+    <div class="sgroup"><div class="sh" data-t="sDisplay"></div>
+      <div class="srow"><label for="setMotion" data-t="sMotion"></label><input type="checkbox" class="switch" id="setMotion"></div>
+    </div>
+    <div class="sgroup"><div class="sh" data-t="sAccount"></div>
+      <div id="acctGuest">
+      <div class="srow"><span data-t="sNotSigned"></span><span class="mute" data-t="sSoon"></span></div>
+      <button class="srow link2" disabled><span> Sign in with Apple</span><span class="mute" data-t="sNext"></span></button>
+      <button class="srow link2" disabled><span>G  Sign in with Google</span><span class="mute" data-t="sNext"></span></button>
+      </div>
+      <div id="acctIn" hidden>
+      <div class="srow"><span data-t="sSignedIn"></span><span class="mute" id="acctWho"></span></div>
+      <button class="srow link2" id="acctOut"><span data-t="sSignOut"></span><span>›</span></button>
+      </div>
+    </div>
+    <div class="sgroup"><div class="sh" data-t="sPlan"></div>
+      <div class="srow"><span data-t="sPlanFree"></span><span class="mute" id="setPeople"></span></div>
+      <button class="srow link2" data-plus="1"><span>NEXA Plus</span><span class="mute">$13.14 <span data-t="perMo"></span> ›</span></button>
+    </div>
+    <div class="sgroup"><div class="sh" data-t="sData"></div>
+      <div class="srow"><span class="mute" id="setSave"></span></div>
+      <button class="srow link2" id="setCopy"><span data-t="sCopy"></span><span>›</span></button>
+      <button class="srow link2 danger" id="setErase"><span id="eraseL"></span><span></span></button>
+    </div>
+    <div class="sgroup"><div class="sh" data-t="sAbout"></div>
+      <div class="srow"><span>NEXA</span><span class="mute">0.9 · preview</span></div>
+      <div class="srow"><span class="mute" data-t="sAboutT"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="mira plus" id="plus" aria-hidden="true">
+  <button class="x" id="plusX" data-al="close">×</button>
+  <div class="halo"></div>
+  <h2 class="rt">NEXA Plus</h2>
+  <p class="mute" data-t="plusS"></p>
+  <div class="price">$13.14 <small data-t="perMo"></small></div>
+  <ul id="plusList"></ul>
+  <button class="btn" id="plusGo"></button>
+  <p class="fine" data-t="plusFine"></p>
+  <button class="btn ghost" id="plusNo" style="margin-top:8px;width:100%" data-t="notNow"></button>
+</section>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const parse=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,(b||1)-1,c||1)};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const RM0=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+let LANG=lsGet('nexa.lang')==='zh'?'zh':'en';
+let MOTION=lsGet('nexa.motion')!=='off'&&!RM0;
+const ZH=()=>LANG==='zh';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=s=>{if(!s)return'';const d=parse(s);return ZH()?(d.getMonth()+1)+'月'+d.getDate()+'日':MON[d.getMonth()]+' '+d.getDate()};
+const fmtY=s=>s?(ZH()?s.slice(0,4)+'年'+fmt(s):fmt(s)+' '+s.slice(0,4)):'';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2000)};
+const COLORS=['#ffe7b0','#bfe0ff','#ffd2a6','#d9c8ff','#c4f0e0','#ffc9d9','#fff1a8','#b8d4ff'];
+
+/* ================= words ================= */
+const W={
+en:{
+ realms:['Today','Know','Dates','Bond','Celebrate','Us'],
+ holdHint:'Hold the lights to send warmth',beginT:'When did your story begin?',beginS:'The day you met. NEXA follows your real timeline from here.',theirName:'Their name',begin:'Begin',
+ nowT:'Now is a good time to',horizonT:'On the horizon',glanceT:'At a glance',whisperT:'Today\'s whisper',whisperS:'swipe to see another',
+ knowT:'Get to know',knowS:'Questions worth asking early. Every answer lights a star and is kept in your profiles.',tier0:'First month',tier1:'By month three',
+ datesT:'Dates',pass:'Pass',plan:'Plan this',ownPlan:'Or write your own plan…',add:'Add',lanternsT:'Lanterns',lanternsS:'dates you\'ve planned',logT:'Date log',
+ ciGood:'A moment you loved',ciNeed:'Something you wish for next',keepThis:'Keep this',jarT:'Jar of light',jarS:'tap the jar to draw one',jar:'Draw a memory from the jar',thankIn:'Drop a thank-you…',drop:'Drop',
+ celT:'Celebrate',celS:'Every milestone you reach unlocks new surprises. Tap one to see its ideas.',surT:'Surprises',surS:'planned and given',daysT:'Anniversaries & days',dayT:'e.g. First trip',
+ soulsT:'Two souls',soulsS:'Tap a light to edit.',sharedT:'What we\'ve shared',noteIn:'Loves oat lattes, less ice',keep:'Keep',
+ peopleT:'Your people',people:(n,m)=>n+' of '+m+' free',newPerson:'New person',notStarted:'not started',withW:'With',addP:'Add',plusTag:'Plus',switched:n=>'Now with '+n,removeP:'Remove',removeP2:'Tap again to remove',removed:'Removed, with their timeline',
+ sPlan:'Plan',sPlanFree:'Free · up to 2 people',perMo:'/ month',plusS:'Keep more than two stories in your sky.',plusL:['More than 2 people, each with their own timeline','Chapters, questions, dates and surprises kept apart for each','Juno knows which story you\'re asking about','Cancel anytime'],plusGo:'Subscribe · $13.14 / month',plusFine:'Billed monthly through your App Store account. Renews until you cancel.',notNow:'Not now',plusSoon:'Subscriptions open with the iOS App Store version',limit:'The free plan holds 2 people',
+ settings:'Settings',hideBar:'Hide the ask bar',close:'Close',aiMade:'Answers come from AI',
+ junoTag:'your friend for all things love',science:'Science',stars:'Stars',askPh:'Ask anything, in any language…',ask:'Ask',junoFoot:'Juno is an AI. Answers are suggestions to think with, not facts.',
+ setT:'Settings',sLang:'Language',sLangL:'App language',sStory:'Our story',sMet:'The day we met',sChapter:'Current chapter',sEditMe:'Edit my profile',sEditTa:'Edit their profile',
+ sStyle:'Answer style',sBar:'Show the ask bar',sJunoNote:'Science leans on relationship research. Stars reads your signs and the sky.',
+ sDisplay:'Display',sMotion:'Moving clouds and light particles',sAccount:'Account',sNotSigned:'Not signed in',sSoon:'Guest',sNext:'Coming next',sSignedIn:'Signed in',sSignOut:'Sign out',
+ sData:'Your data',sCopy:'Copy all my data',sErase:'Erase everything',sErase2:'Tap again to erase for good',sAbout:'About',
+ sAboutT:'Made for two people finding their way. Your data stays on this device and in your Claude account.',
+ savedClaude:'Saved on this device and in your Claude account.',savedLocal:'Saved on this device.',
+ hello:h=>h<5?'Still awake':h<12?'Good morning':h<18?'Good afternoon':'Good evening',
+ daysSince:n=>'days since you met'+(n?' '+n:''),twoLights:'two lights, one sky',
+ chapter:(i,n)=>'Chapter '+i+' · '+n,daysUntil:(n,c)=>' '+n+' days until '+c+'.',nextSur:d=>' Next surprises unlock on day '+d+'.',
+ dayLbl:d=>'Day '+d,today:'Today',dayN:n=>n+(n===1?' day':' days'),inDays:n=>'in '+n+' days',auto:'automatic',
+ F:{met:['Set the day you met','Everything else follows your timeline.'],q0:(a,b)=>['Light the first-month stars',a+' of '+b+' questions answered together.'],q1:(a,b)=>['Go a little deeper',a+' of '+b+' month-three questions answered.'],date:n=>['Plan your next date',n+' dates in your log so far.'],sur:(m,n)=>['Time for a little surprise',m+' milestones reached, '+n+' surprise ideas unlocked.'],cnt:(m,n)=>['Count down to the next day that matters',m+' milestones reached, '+n+' surprise ideas unlocked.']},
+ horizonEmpty:'Birthdays, dates and milestones will rise here.',glance:['stars lit','dates logged','lights sent'],
+ doLbl:'A small thing to do',talkLbl:'Something to talk about',swipe:'← swipe →',passPlan:'pass · plan',
+ qProgS:t=>(t?'month-three':'first-month')+' stars lit. Bright: you both answered. Half: one of you.',both:'both',you:'you',
+ dateSub:c=>(c===0?'Easy first dates.':c===1?'Dates to grow closer.':'Ways to feel new again.')+' Swipe right to plan, left to pass.',ideaLbl:'Date idea',
+ lanternLit:'A lantern is lit',pickDay:'Tap to pick a day',todayS:' · today',noLanterns:'No lanterns yet. Swipe right on an idea.',soFar:n=>n+' so far',dayOf:n=>' · day '+n,logEmpty:'Tap a lantern after your date and rate it to log it here.',
+ weekT:'This week',beatT:'Heartbeat',weekDone:'You checked in this week. Lovely.',weekTodo:'Drag each light, together. Once a week is enough.',beatS:n=>'How did being with '+n+' feel? Drag the light.',pillars:['Closeness','Talk','Joy'],beat:'Heartbeat',wish:'wish: ',kept:'Kept in the sky',
+ jarLights:n=>n+(n===1?' light':' lights'),jarSilent:'Only silent sparks so far. Drop a few words in.',jarEmpty:'The jar is waiting for its first light.',intoJar:'Into the jar',
+ medal:{unlocked:'unlocked',every:'every anniversary'},sealT:'Sealed',sealMet:d=>'Your first surprises unlock on day 30. '+d+' days to go.',sealNo:'Set the day you met to start unlocking surprises.',
+ nudge:(ss)=>ss===null?['No surprises given yet','Something small is enough. Swipe right on one below.']:ss>30?['It\'s been '+ss+' days since your last surprise','Something small is enough. Swipe right on one below.']:['Last surprise '+ss+' days ago','Lovely. Something small every month or so keeps the glow.'],
+ surLbl:n=>n+' surprise',keptSecret:'Kept secret, just for you',given:'Given',givenOn:d=>'Given '+d,planned:'Planned',surEmpty:'Swipe right on an idea to keep it here.',surGiven:'Surprise given ✦',
+ daysEmpty:'Set the day you met and birthdays to see them here.',yearly:'It will return every year',unlocksOn:(n,d)=>n+' unlocks on day '+d,
+ bday:n=>n+'\'s birthday',yourBday:'Your birthday',metDay:'The day you met',msDay:(d,n)=>'Day '+d+(n?' · '+n+', unlocks surprises':''),
+ fromKnow:'from Get to know',qaEmpty:'Answers from Get to know appear here.',littleThings:n=>'Little things about '+n,notesEmpty:'Their favourite song, the food they avoid… keep it here.',remembered:'Remembered',
+ you0:'You',person0:'Your person',youMeta:'Name, birthday, how you feel loved…',taMeta:'Their name, birthday, the day you met…',answers:n=>n+' answers',metOn:d=>'met '+d,tapMore:'Tap to add more',
+ sheet:{close:'Close',save:'Save',letGo:'Let go',yourLight:'Your light',theirLight:'Their light',glow:'Glow',name:'Name',nameMe:'What should we call you?',nameTa:'Their name',bday:'Birthday',mbti:'MBTI',lang:'Feels most loved through',likes:'Loves',dislikes:'Can\'t stand',bio:'In one line',bioMe:'I\'m someone who…',bioTa:'They\'re someone who…',met:'The day you met',metNote:'Chapters follow this date.',nameFirst:'A name, first',when:'When',howFelt:'How it felt',rateIt:'Already happened? Rate it to add it to your log',where:'Where',wherePh:'The café on the corner',moment:'A moment to remember',momentPh:'The way they laughed, what you talked about…',toLog:'Added to your date log',ansMe:'Your answer',ansTa:'What they told you',qNote:'Ask it over coffee or text, then keep both answers here. They\'re saved to your profiles.',notSure:'Not sure yet'},
+ star2:'A star shines bright',star1:'Half a star lit',letGone:'Let go',lightTo:n=>'A light drifts to '+n+' ✦',future:'That day hasn\'t come yet',nowIn:(i,n)=>'Now in chapter '+i+' · '+n,reached:n=>n+' reached. New surprises unlocked ✦',
+ hints:['Ask anything, anytime','How do I ask this?','Need a date idea?','How do we talk it through?','What would surprise them?','What do their answers mean?'],
+ junoHello:m=>'Hey, it\'s Juno. '+(m==='scholar'?'I\'ll keep it real with what actually works, backed by relationship science.':'Let\'s see what the stars and your signs say.')+' Not sure how to reply to a message, or how to keep things close? Just ask.',
+ junoOff:'Juno can chat when NEXA is opened in claude.ai',junoBusy:'Let\'s pause a moment. Ask me again soon.',junoPerm:'I need your permission to answer.',junoFail:'I couldn\'t find the words this time. Try again?',
+ copied:'Copied',copyFail:'Copy didn\'t work on this device',erased:'Everything is erased',them:'them',Them:'Them',
+ chips:[['How do I reply to this message?','How do I keep a relationship close?','What does our zodiac match say?'],['How do I ask these questions without it feeling like an interview?','What do their answers tell me about them?'],['Ideas for our next date','How do I know a date went well?'],['How do we check in without it feeling heavy?','We had a disagreement. What now?'],['What surprise suits them best?','How do we keep long-term love fresh?'],['What does their love language mean for me?','Read our charts together']]
+},
+zh:{
+ realms:['今天','了解','约会','心动','纪念','我们'],
+ holdHint:'长按两颗光点，送 TA 一份心意',beginT:'你们是哪天遇见的？',beginS:'从这一天开始，NEXA 会陪你们一起走下去。',theirName:'TA 的名字',begin:'开始',
+ nowT:'现在适合做的事',horizonT:'即将到来',glanceT:'一眼看懂',whisperT:'今日悄悄话',whisperS:'左右滑动换一张',
+ knowT:'慢慢了解',knowS:'刚开始相处时，值得问问彼此的问题。每答一题，就点亮一颗星，答案会存进你们的资料。',tier0:'第一个月',tier1:'三个月内',
+ datesT:'约会',pass:'跳过',plan:'就它了',ownPlan:'或者写下你自己的计划…',add:'添加',lanternsT:'约会灯笼',lanternsS:'已经计划好的约会',logT:'约会日记',
+ ciGood:'这次最喜欢的一个瞬间',ciNeed:'下次想一起试试的事',keepThis:'记下来',jarT:'心意罐',jarS:'点一下罐子，抽一张',jar:'从罐子里抽一张回忆',thankIn:'写一句想谢谢 TA 的话…',drop:'放进去',
+ celT:'纪念',celS:'每到一个重要的日子，都会解锁新的惊喜点子。点一下徽章看看。',surT:'惊喜',surS:'计划中和已送出的',daysT:'纪念日与重要日子',dayT:'比如：第一次旅行',
+ soulsT:'我们俩',soulsS:'点一下光点就能编辑。',sharedT:'我们聊过的',noteIn:'比如：喝燕麦拿铁，少冰',keep:'记下',
+ peopleT:'我的 TA 们',people:(n,m)=>'免费版 '+n+'/'+m,newPerson:'新的 TA',notStarted:'还没开始',withW:'和',addP:'添加',plusTag:'Plus',switched:n=>'已切换到和 '+n+' 的故事',removeP:'移除',removeP2:'再点一次确认移除',removed:'已移除，相关记录也一并删除',
+ sPlan:'会员',sPlanFree:'免费版 · 最多 2 位',perMo:'/ 月',plusS:'不止两段故事，都能好好记住。',plusL:['可以添加 2 位以上的 TA，每段关系有独立的时间线','阶段、问题、约会和惊喜，分开记录互不打扰','Juno 知道你在问哪一段关系','随时可以取消'],plusGo:'订阅 · 每月 $13.14',plusFine:'通过 App Store 账户按月扣费，取消前自动续订。',notNow:'以后再说',plusSoon:'订阅功能会随 iOS App Store 版本一起上线',limit:'免费版最多添加 2 位',
+ settings:'设置',hideBar:'收起提问栏',close:'关闭',aiMade:'回答由 AI 生成',
+ junoTag:'懂你的恋爱好友',science:'科学派',stars:'玄学派',askPh:'想问什么都可以…',ask:'问问',junoFoot:'Juno 是 AI，回答仅供参考，最终还是听你自己的心。',
+ setT:'设置',sLang:'语言',sLangL:'App 语言',sStory:'我们的故事',sMet:'遇见的那一天',sChapter:'现在的阶段',sEditMe:'编辑我的资料',sEditTa:'编辑 TA 的资料',
+ sStyle:'回答风格',sBar:'显示顶部提问栏',sJunoNote:'科学派参考亲密关系的心理学研究；玄学派从星座、月亮和塔罗里找灵感。',
+ sDisplay:'显示',sMotion:'云朵飘动和光点粒子',sAccount:'账号',sNotSigned:'尚未登录',sSoon:'访客',sNext:'即将上线',sSignedIn:'已登录',sSignOut:'退出登录',
+ sData:'我的数据',sCopy:'复制全部数据',sErase:'清除所有数据',sErase2:'再点一次，永久清除',sAbout:'关于',
+ sAboutT:'写给正在靠近彼此的两个人。数据保存在这台设备和你的 Claude 账号里。',
+ savedClaude:'已保存在这台设备和你的 Claude 账号里。',savedLocal:'已保存在这台设备上。',
+ hello:h=>h<5?'夜深了，还没睡呀':h<12?'早上好':h<18?'下午好':'晚上好',
+ daysSince:n=>n?'遇见 '+n+' 的第 · 天'.replace(' · ',' N ').replace(' N ',''):'你们相遇的天数',twoLights:'两颗光，一片天',
+ chapter:(i,n)=>'第 '+i+' 章 · '+n,daysUntil:(n,c)=>' 还有 '+n+' 天进入「'+c+'」。',nextSur:d=>' 第 '+d+' 天会解锁新的惊喜。',
+ dayLbl:d=>'第 '+d+' 天',today:'今天',dayN:n=>n+' 天后',inDays:n=>n+' 天后',auto:'自动',
+ F:{met:['先记下你们遇见的日子','之后的一切，都跟着你们的时间走。'],q0:(a,b)=>['点亮第一个月的星星','你们已经一起回答了 '+a+'/'+b+' 题。'],q1:(a,b)=>['再多了解一点','三个月内的问题，已完成 '+a+'/'+b+' 题。'],date:n=>['约一次会吧','约会日记里已经有 '+n+' 次了。'],sur:(m,n)=>['该准备个小惊喜了','已走过 '+m+' 个纪念日，解锁了 '+n+' 个惊喜点子。'],cnt:(m,n)=>['数着日子，等下一个纪念日','已走过 '+m+' 个纪念日，解锁了 '+n+' 个惊喜点子。']},
+ horizonEmpty:'生日、约会和纪念日，都会出现在这里。',glance:['颗星已点亮','次约会','份心意'],
+ doLbl:'今天可以做的小事',talkLbl:'可以聊聊的话题',swipe:'← 滑动 →',passPlan:'跳过 · 就它了',
+ qProgS:t=>(t?'三个月内':'第一个月')+'的星星。全亮：两人都答了；半亮：只答了一人。',both:'都答了',you:'你',
+ dateSub:c=>(c===0?'轻松自在的初次约会。':c===1?'让感情升温的约会。':'找回新鲜感的约会。')+'右滑收藏，左滑跳过。',ideaLbl:'约会灵感',
+ lanternLit:'点亮了一盏灯笼',pickDay:'点一下选个日子',todayS:' · 就是今天',noLanterns:'还没有灯笼，右滑一个喜欢的点子吧。',soFar:n=>'已经 '+n+' 次',dayOf:n=>' · 相识第 '+n+' 天',logEmpty:'约会结束后点一下灯笼打个分，就会记进日记。',
+ weekT:'这一周',beatT:'心动指数',weekDone:'这周已经聊过了，真好。',weekTodo:'两个人一起，拖动每一束光。一周一次就够。',beatS:n=>'和 '+n+' 在一起的感觉怎么样？拖动光柱打个分。',pillars:['亲密感','沟通','快乐'],beat:'心动',wish:'下次：',kept:'已经收进星空',
+ jarLights:n=>n+' 份心意',jarSilent:'现在只有无声的光点，写几句话进去吧。',jarEmpty:'罐子在等它的第一束光。',intoJar:'放进心意罐了',
+ medal:{unlocked:'已解锁',every:'每个周年'},sealT:'未解锁',sealMet:d=>'第 30 天会解锁第一批惊喜，还有 '+d+' 天。',sealNo:'记下你们遇见的日子，就能开始解锁惊喜。',
+ nudge:(ss)=>ss===null?['还没有送出过惊喜','小小的就够了，在下面右滑一个吧。']:ss>30?['距离上次惊喜已经 '+ss+' 天了','小小的就够了，在下面右滑一个吧。']:['上次惊喜是 '+ss+' 天前','真好。差不多每个月一点小心意，感情就会一直亮着。'],
+ surLbl:n=>n+'惊喜',keptSecret:'悄悄记下了，只有你知道',given:'已送出',givenOn:d=>d+' 已送出',planned:'计划中',surEmpty:'右滑一个点子，就会收在这里。',surGiven:'惊喜送出啦 ✦',
+ daysEmpty:'记下相遇的日子和生日，就会出现在这里。',yearly:'每年都会提醒你',unlocksOn:(n,d)=>n+'会在第 '+d+' 天解锁',
+ bday:n=>n+' 的生日',yourBday:'你的生日',metDay:'相遇纪念日',msDay:(d,n)=>'第 '+d+' 天'+(n?' · '+n+'，解锁新惊喜':''),
+ fromKnow:'来自「慢慢了解」',qaEmpty:'在「慢慢了解」里回答的问题，会出现在这里。',littleThings:n=>'关于 '+n+' 的小事',notesEmpty:'TA 喜欢的歌、不吃的菜……都可以记在这里。',remembered:'记住了',
+ you0:'你',person0:'TA',youMeta:'名字、生日、你怎样感受到被爱…',taMeta:'TA 的名字、生日，你们相遇的日子…',answers:n=>n+' 个回答',metOn:d=>d+' 相遇',tapMore:'点一下补充更多',
+ sheet:{close:'关闭',save:'保存',letGo:'删除',yourLight:'我的光',theirLight:'TA 的光',glow:'光的颜色',name:'名字',nameMe:'怎么称呼你？',nameTa:'TA 的名字',bday:'生日',mbti:'MBTI',lang:'最能感受到爱的方式',likes:'喜欢',dislikes:'雷区',bio:'一句话介绍',bioMe:'我是一个……的人',bioTa:'TA 是一个……的人',met:'遇见的那一天',metNote:'阶段会跟着这个日子自动变化。',nameFirst:'先填个名字吧',when:'哪天',howFelt:'感觉怎么样',rateIt:'已经约过了？打个分就会记进日记',where:'在哪儿',wherePh:'街角那家咖啡馆',moment:'想记住的瞬间',momentPh:'TA 笑起来的样子，你们聊到的话题…',toLog:'已记进约会日记',ansMe:'你的回答',ansTa:'TA 是怎么说的',qNote:'可以边喝咖啡边聊，也可以发消息问。两人的回答都会存进资料。',notSure:'还不确定'},
+ star2:'一颗星亮起来了',star1:'点亮了半颗星',letGone:'已删除',lightTo:n=>'一束光飘向了 '+n+' ✦',future:'那一天还没到呢',nowIn:(i,n)=>'现在是第 '+i+' 章 · '+n,reached:n=>n+'到了，解锁了新的惊喜 ✦',
+ hints:['有什么想问的，随时问我','这个问题该怎么开口？','想不到去哪约会？','这件事该怎么好好聊？','TA 会喜欢什么惊喜？','TA 的回答说明了什么？'],
+ junoHello:m=>'嗨，我是 Juno。'+(m==='scholar'?'我会用亲密关系研究里真正管用的方法，给你实在的建议。':'我们一起看看星星和你们的星座怎么说。')+'不知道怎么回消息，或者想让关系更亲近，都可以问我。',
+ junoOff:'在 claude.ai 里打开 NEXA，就能和 Juno 聊天',junoBusy:'我们先歇一会儿，过一下再问我吧。',junoPerm:'需要你同意后我才能回答。',junoFail:'这次没想好怎么说，再问我一次？',
+ copied:'已复制',copyFail:'这台设备上复制没成功',erased:'所有数据已清除',them:'TA',Them:'TA',
+ chips:[['这条消息该怎么回？','怎样让感情一直保持亲密？','我们的星座合不合？'],['怎么问这些问题才不像查户口？','TA 的回答说明了什么？'],['下次约会去哪儿好？','怎么看出这次约会顺不顺利？'],['怎么聊感情才不会太沉重？','我们吵架了，接下来怎么办？'],['什么样的惊喜最适合 TA？','在一起久了，怎么保持新鲜感？'],['TA 的爱的语言对我意味着什么？','帮我们看看星盘']]
+}};
+W.zh.daysSince=n=>n?'天 · 遇见 '+n+' 以来':'天 · 你们相遇以来';
+const t=k=>W[LANG][k];
+
+/* chapters, milestones, questions, content */
+const CH=[{from:1,en:['First light','The first month. Get curious and learn the basics.'],zh:['初见','第一个月。保持好奇，先了解彼此的基本盘。'],lights:'26%'},
+ {from:31,en:['Getting closer','Months two and three. Go deeper, and keep a log of your dates.'],zh:['升温','第二、三个月。聊得更深一点，也把每次约会记下来。'],lights:'19%'},
+ {from:91,en:['Glow','Three months to one year. Keep it alive with check-ins and little surprises.'],zh:['热恋','三个月到一年。常常聊聊彼此的感受，偶尔给点小惊喜。'],lights:'14%'},
+ {from:366,en:['Two orbits','One to three years. Your own rituals, and room to grow side by side.'],zh:['相知','一到三年。有了属于你们的小习惯，也给彼此成长的空间。'],lights:'11%'},
+ {from:1096,en:['Deep sky','Three to five years. Bigger dreams, planned together.'],zh:['相守','三到五年。一起规划更大的梦想。'],lights:'9%'},
+ {from:1826,en:['Forever sky','Five years and beyond. Every year is worth celebrating.'],zh:['长情','五年以后。每一年都值得好好庆祝。'],lights:'7%'}];
+const chN=i=>CH[i][LANG][0],chS=i=>CH[i][LANG][1];
+const chapterOf=d=>{let c=0;CH.forEach((x,i)=>{if(d>=x.from)c=i});return c};
+const MS=[
+ {day:30,short:['1 mo','1个月'],name:['One month','满月'],en:['A tiny gift tied to something they said in week one','Bring their favourite drink to your next date','Write down three things you\'ve noticed about them, and read them out','A playlist of the songs from your first month'],zh:['一个小礼物，和 TA 第一周说过的某句话有关','下次约会，带上 TA 最爱喝的那杯','写下你注意到的 TA 的三个小细节，念给 TA 听','做一个歌单，放你们第一个月听过的歌']},
+ {day:90,short:['3 mo','3个月'],name:['Three months','三个月'],en:['Recreate your first date','Print one photo from your first months','Plan a whole day around their favourite things','A handwritten note on why you\'re glad you met'],zh:['重现你们的第一次约会','把这几个月里最喜欢的一张合照洗出来','安排一整天，全是 TA 喜欢的事','手写一张卡片：为什么庆幸遇见你']},
+ {day:365,short:['1 yr','1周年'],name:['One year','一周年'],en:['A small trip: only tell them when to be ready','A photo book of your first year','A letter to open on your next anniversary','Go back to the place you met'],zh:['一次小旅行，只告诉 TA 几点出门','把第一年做成一本相册','写一封信，约好下个周年再拆','回到你们相遇的地方']},
+ {day:1095,short:['3 yr','3周年'],name:['Three years','三周年'],en:['A jar of 100 reasons','A video of friends sharing memories of you two','Book the trip you always talk about','Learn to cook their childhood dish'],zh:['一罐「喜欢你的 100 个理由」','请朋友们录一段关于你们的回忆视频','把一直挂在嘴边的那趟旅行订下来','学做 TA 小时候最爱吃的那道菜']},
+ {day:1825,short:['5 yr','5周年'],name:['Five years','五周年'],en:['Renew a promise, in your own words','A time capsule to open at ten years','A small gathering with the people who matter to you both','Frame a map of every place you\'ve been together'],zh:['用你们自己的话，重新许一个约定','埋一个时间胶囊，十周年再打开','请上对你们都重要的人，办个小聚会','把一起去过的地方标在地图上，裱起来']},
+ {day:2190,yearly:1,short:['5 yr+','5年+'],name:['Every year after','之后每一年'],en:['Write this year\'s letter to each other','Redo your very first date, exactly','Choose one new thing to learn together this year','Look back at your photos from each year'],zh:['今年也给彼此写一封信','一模一样地，再约一次第一次约会','今年一起学一样新东西','翻翻每一年的照片']}];
+const msN=m=>m.name[ZH()?1:0],msS=m=>m.short[ZH()?1:0],msI=m=>m[LANG];
+const msOpen=m=>dayNo()>=m.day;
+const QS=[[
+ {id:'bday',en:'When is your birthday?',zh:'你的生日是哪天？',type:'date',field:'birthday'},
+ {id:'home',en:'Where did you grow up?',zh:'你是在哪里长大的？'},
+ {id:'work',en:'What do you do, and do you enjoy it?',zh:'你现在做什么工作？喜欢吗？'},
+ {id:'close',en:'Who are the people closest to you?',zh:'你身边最亲近的人是谁？'},
+ {id:'food',en:'A favourite food, and one you can\'t stand?',zh:'最爱吃什么？有什么是绝对不吃的？'},
+ {id:'unwind',en:'How do you unwind after a long day?',zh:'累了一天，你会怎么放松？'},
+ {id:'text',en:'Texting or calling? How often feels right?',zh:'更喜欢发消息还是打电话？多久联系一次比较舒服？'},
+ {id:'weekend',en:'What does a perfect weekend look like?',zh:'你理想中的周末是什么样的？'},
+ {id:'peeve',en:'Any allergies, fears or pet peeves?',zh:'有没有过敏的东西、害怕的事，或者特别受不了的点？'},
+ {id:'looking',en:'What are you looking for right now?',zh:'现在的你，想要一段什么样的关系？'}
+],[
+ {id:'lang',en:'How do you feel most loved?',zh:'怎样做，最能让你感受到被爱？',type:'lang',field:'lang'},
+ {id:'upset',en:'When you\'re upset, do you want space or company?',zh:'不开心的时候，你希望有人陪，还是想自己待一会儿？'},
+ {id:'past',en:'What did past relationships teach you?',zh:'过去的感情，教会了你什么？'},
+ {id:'values',en:'Which values would you never compromise on?',zh:'哪些原则是你绝对不会让步的？'},
+ {id:'five',en:'Where do you see yourself in five years?',zh:'五年后，你想过上什么样的生活？'},
+ {id:'money',en:'How do you think about money and saving?',zh:'你怎么看待花钱和存钱？'},
+ {id:'alone',en:'How much time alone do you need?',zh:'你需要多少独处的时间？'},
+ {id:'family',en:'How involved is your family in your life?',zh:'家人在你的生活里占多大分量？'},
+ {id:'future',en:'Kids, pets, city or countryside?',zh:'想要孩子吗？养宠物吗？想住在大城市还是小地方？'},
+ {id:'commit',en:'What does commitment mean to you?',zh:'对你来说，「认真在一起」意味着什么？'}
+]];
+const ALLQ=[...QS[0],...QS[1]];
+const qT=q=>q[LANG];
+const LANGS=['','Words of affirmation','Quality time','Receiving gifts','Acts of service','Physical touch'];
+const LANGZH={'Words of affirmation':'肯定的话语','Quality time':'用心的陪伴','Receiving gifts':'收到礼物','Acts of service':'为对方做事','Physical touch':'身体的接触'};
+const langT=l=>ZH()?(LANGZH[l]||l):l;
+const ZOD=[[120,'Capricorn','摩羯座'],[219,'Aquarius','水瓶座'],[321,'Pisces','双鱼座'],[420,'Aries','白羊座'],[521,'Taurus','金牛座'],[622,'Gemini','双子座'],[723,'Cancer','巨蟹座'],[823,'Leo','狮子座'],[923,'Virgo','处女座'],[1024,'Libra','天秤座'],[1123,'Scorpio','天蝎座'],[1222,'Sagittarius','射手座'],[1232,'Capricorn','摩羯座']];
+const zodiac=(b,en)=>{if(!b)return'';const d=parse(b),k=(d.getMonth()+1)*100+d.getDate();const z=ZOD.find(([m])=>k<m);return en||!ZH()?z[1]:z[2]};
+const CATS=['Loves','Dislikes','Said','People','Wishes','Details'];
+const CATZH={Loves:'喜欢',Dislikes:'雷区',Said:'TA说过',People:'重要的人',Wishes:'心愿',Details:'小细节'};
+const CATMAP={'喜欢':'Loves','不喜欢':'Dislikes','说过的事':'Said','重要的人':'People','小细节':'Details','愿望清单':'Wishes'};
+const catKey=c=>CATMAP[c]||c;
+const catT=c=>ZH()?(CATZH[catKey(c)]||c):catKey(c);
+const T={
+ en:{tips:[['Ask about something they mentioned last time. It means more than "what are you up to?"','Write down one small thing they told you today.','Before your next date, think of one question you\'re genuinely curious about.','Share a small, real thing from your day.','No rush to define it. Notice whether you feel relaxed and like yourself.'],['After a date, send a message about one moment you remember.','Plan the next date before this one ends.','Notice the rhythm. When both of you put in about the same, it feels easy.','Try something neither of you has done before.','Meet one of their friends, or introduce one of yours.'],['Say a specific thank-you today: "Thank you for…"','Put the phone down and really listen for ten minutes.','A hug, for no reason at all.','Send them an old photo of the two of you.','Do the small thing they asked for ages ago.']],
+  topics:[['What did you want to be when you were little?','When did you last laugh until it hurt?','If tomorrow was free, how would you spend it?','How would your friends describe you?','What are you watching or listening to lately?'],['What makes you feel truly respected?','What\'s a place you\'d love to show me?','What are you proud of this year?','What\'s something people often get wrong about you?','What\'s a small thing that instantly makes your day?'],['When did you last feel really close to me?','What would you love me to do a bit more?','Where should our next trip be?','How do you picture us in five years?','What new thing haven\'t we tried together?']],
+  ideas:[['Coffee, then a slow walk nearby','A small gallery or pop-up exhibit','That little restaurant everyone loves','Board game café','A comedy show or small theatre','Bookshop: pick a book for each other'],['Market stroll, then cook together','Sunset or a city view at night','A pottery or craft class','An easy bike ride or hike','A tiny live gig','A day trip somewhere new'],['Cook a dish neither of you has made','Movie night, taking turns to pick','A weekend in a city new to you both','A one-off class together','Watch the sunrise','Read the same book, a chapter a week']]},
+ zh:{tips:[['问问 TA 上次提到的那件事后来怎么样了，比一句「在干嘛」走心得多。','把 TA 今天说的一件小事，记进「我们」里。','下次见面前，想一个你真心好奇的问题。','分享一件你今天遇到的小事，让 TA 看到真实的你。','不用急着确定关系，先感受一下：和 TA 在一起时，你放松吗？'],['约会结束后，发条消息说说你记住的一个瞬间。','这次约会结束前，就把下次约好。','留意你们的节奏，双方投入差不多，才会舒服。','一起做一件你们都没做过的事。','见见 TA 的朋友，或者介绍你的朋友给 TA 认识。'],['今天说一句具体的谢谢：「谢谢你昨天……」','放下手机，认真听 TA 说十分钟。','给 TA 一个没有理由的拥抱。','翻出一张你们以前的合照发给 TA。','把 TA 很久以前提过的那件小事做了吧。']],
+  topics:[['你小时候想成为什么样的人？','上一次笑到肚子疼是因为什么？','如果明天不用上班，你会怎么过？','你觉得朋友们会怎么形容你？','最近在追什么剧、听什么歌？'],['什么样的事会让你觉得被尊重？','有没有一个地方，你特别想带我去？','今年有什么让你骄傲的事？','别人常常误会你的一点是什么？','什么小事能一下子让你开心起来？'],['最近一次觉得我们特别亲近是什么时候？','有什么事，你希望我多做一点？','我们下次旅行去哪儿？','你想象中五年后的我们是什么样？','有什么新鲜事是我们还没一起试过的？']],
+  ideas:[['喝杯咖啡，再在附近慢慢散步','逛一个小众展览','去那家大家都说好吃的小店','桌游吧','看一场脱口秀或小剧场','去书店，给对方挑一本书'],['逛菜市场，然后一起做饭','看日落，或者去看城市夜景','一起上一节陶艺或手作课','骑车或者轻松徒步','听一场小型现场演出','去附近没去过的地方玩一天'],['一起做一道都没做过的菜','电影之夜，轮流选片','去一个都没去过的城市过周末','一起上一节体验课','早起看一次日出','共读一本书，每周聊一章']]}
+};
+
+/* ================= data ================= */
+let S={me:null,ta:null,rel:null,items:[],ps:null,cur:null};
+const FREE_MAX=2;
+function norm(){if(!Array.isArray(S.ps)||!S.ps.length){S.ps=[{id:'p1',ta:S.ta||null,rel:S.rel||null}];S.cur='p1'}if(!S.ps.some(p=>p.id===S.cur))S.cur=S.ps[0].id;const p=S.ps.find(p=>p.id===S.cur);S.ta=p.ta||null;S.rel=p.rel||null;S.items.forEach(x=>{if(!x.pid)x.pid=S.ps[0].id})}
+const curP=()=>S.ps.find(p=>p.id===S.cur);
+let col=null;
+const LK='nexa.v1';
+const saveLocal=()=>lsSet(LK,JSON.stringify(S));
+function migrate(x){
+  if(x&&x.profile&&!x.rel){const p=x.profile;x.me=x.me||{name:p.me||''};x.ta=x.ta||{name:p.ta&&p.ta!=='TA'?p.ta:''};x.rel={met:p.met||'',together:p.together||''}}
+  if(x){delete x.profile;if(x.rel&&!x.rel.met&&x.rel.together)x.rel.met=x.rel.together}
+  return x;
+}
+try{const x=migrate(JSON.parse(lsGet(LK)||'null'));if(x&&x.items)S={me:x.me||null,ta:x.ta||null,rel:x.rel||null,items:x.items,ps:x.ps||null,cur:x.cur||null}}catch(e){}
+norm();
+async function remote(id,v){if(!col)return;try{v===null?await col.doc(id).delete():await col.doc(id).set(v)}catch(e){}}
+function put(it){if(!it.pid)it.pid=S.cur;const i=S.items.findIndex(x=>x.id===it.id);if(i>=0)S.items[i]=it;else S.items.push(it);saveLocal();render();remote(it.id,it)}
+function del(id){S.items=S.items.filter(x=>x.id!==id);saveLocal();render();remote(id,null)}
+function setDoc(k,v){S[k]=v;if(k!=='me'){curP()[k]=v;remote('partners',{list:S.ps,cur:S.cur})}saveLocal();render();remote({me:'me',ta:'partner',rel:'rel'}[k],v)}
+const pushPs=()=>{saveLocal();remote('partners',{list:S.ps,cur:S.cur});remote('partner',S.ta);remote('rel',S.rel)};
+const msKey=()=>S.cur==='p1'?'nexa.ms':'nexa.ms.'+S.cur;
+function pickP(id){if(id===S.cur)return;S.cur=id;norm();pushPs();UI.tier=null;UI.ms=null;UI.w=UI.idea=UI.sur=0;$('beginName').value=S.ta?.name||'';render();burstAt($('who'),40);toast(t('switched')(S.ta?.name||t('newPerson')))}
+function addP(){if(S.ps.length>=FREE_MAX){plusOpen(true);return}const id='p'+uid();S.ps.push({id,ta:null,rel:null});pickP(id);go(0)}
+function removeP(){if(S.ps.length<2)return;const id=S.cur,gone=S.items.filter(x=>x.pid===id).map(x=>x.id);S.items=S.items.filter(x=>x.pid!==id);S.ps=S.ps.filter(p=>p.id!==id);lsSet(msKey(),null);S.cur=S.ps[0].id;norm();pushPs();gone.forEach(i=>remote(i,null));UI.tier=null;UI.ms=null;render();toast(t('removed'))}
+const items=k=>S.items.filter(x=>x.kind===k&&x.pid===S.cur);
+const R=()=>S.rel||{met:''};
+const ta=()=>S.ta?.name||t('them');
+const taC=()=>S.ta?.name||t('Them');
+const me=()=>S.me?.name||'';
+const ini=n=>n?[...n][0].toUpperCase():'';
+const dayNo=()=>R().met?Math.max(1,diff(R().met,today())+1):0;
+const ch=()=>chapterOf(dayNo());
+const UI={realm:0,w:0,idea:0,sur:0,tier:null,noteCat:'Loves',vals:[3,3,3],ms:null};
+const ans=(p,id)=>p?.qa?.[id]||'';
+const ansT=(q,v)=>q.type==='lang'?langT(v):q.type==='date'?fmtY(v):v;
+
+/* ================= static words ================= */
+function applyWords(){
+  document.documentElement.lang=ZH()?'zh-CN':'en';
+  document.documentElement.classList.toggle('zh',ZH());
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+  document.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.al)));
+  document.querySelectorAll('[data-tt]').forEach(e=>e.title=t(e.dataset.tt));
+  $('dotsIn').innerHTML=t('realms').map((n,i)=>`<button data-go="${i}" aria-label="${esc(n)}"><i></i><span>${esc(n)}</span></button>`).join('');
+  $('mira').setAttribute('aria-label','Juno');$('settings').setAttribute('aria-label',t('setT'));
+}
+
+/* ================= render ================= */
+function render(){
+  const td=today(),d=dayNo(),c=ch(),r=R(),L=T[LANG];
+  $('hello').textContent=t('hello')(new Date().getHours())+(me()?(ZH()?'，':', ')+me():'');
+  $('orbMe').textContent=ini(me())||'✦';$('orbTa').textContent=ini(S.ta?.name)||'✦';
+  $('orbMe').parentElement.style.setProperty('--c',S.me?.color||'var(--orbA)');
+  $('orbTa').parentElement.style.setProperty('--c',S.ta?.color||'var(--orbB)');
+  $('bond').style.setProperty('--gap',r.met?CH[c].lights:'30%');
+  $('dayN').textContent=d||'✦';
+  $('dayK').textContent=d?t('daysSince')(S.ta?.name):t('twoLights');
+  $('beginCard').hidden=!!r.met;$('journey').hidden=!r.met;
+  if(!$('beginDate').value)$('beginDate').value=td;
+  if(S.ta?.name&&!$('beginName').value)$('beginName').value=S.ta.name;
+  if(r.met){
+    const K=[1,30,90,365,1095,1825];
+    const pos=v=>{if(v>=K[5])return 100;let i=0;while(v>K[i+1])i++;return (i+(v-K[i])/(K[i+1]-K[i]))*20};
+    const nodes=ZH()?[[1,'第1天','相遇'],[30,'1个月',''],[90,'3个月',''],[365,'1年',''],[1095,'3年',''],[1825,'5年','以后']]:[[1,'Day 1','Met'],[30,'1 mo',''],[90,'3 mo',''],[365,'1 yr',''],[1095,'3 yr',''],[1825,'5 yr','& on']];
+    $('path').innerHTML=`<div class="line"></div><div class="lit" style="width:${pos(d)}%"></div>`+nodes.map(([v,a,b])=>`<div class="node${d>=v?' on':''}" style="left:${pos(v)}%"><span>${a}${b?'<br>'+b:''}</span></div>`).join('')+`<div class="you" style="left:${pos(d)}%"></div>`;
+    $('chapT').textContent=t('chapter')(c+1,chN(c));
+    const nx=CH[c+1],nm=MS.find(m=>!m.yearly&&m.day>d);
+    $('chapS').textContent=chS(c)+(nx?t('daysUntil')(nx.from-d,chN(c+1)):'')+(nm?t('nextSur')(nm.day):'');
+  }
+  const qd=QS.map(list=>list.filter(q=>ans(S.me,q.id)&&ans(S.ta,q.id)).length);
+  const F=t('F'),om=MS.filter(msOpen),oi=om.reduce((a,m)=>a+msI(m).length,0),ss=sinceSurprise();
+  const f=!r.met?[5,...F.met]:c===0&&qd[0]<QS[0].length?[1,...F.q0(qd[0],QS[0].length)]:c<=1&&qd[1]<QS[1].length?[1,...F.q1(qd[1],QS[1].length)]:c<=1?[2,...F.date(items('date').filter(x=>x.done).length)]:[4,...(ss===null||ss>30?F.sur(om.length,oi):F.cnt(om.length,oi))];
+  if(!r.met)f[0]=0;
+  $('focusT').textContent=f[1];$('focusS').textContent=f[2];$('focus').dataset.go=f[0];
+  const nd=nextDays();
+  const next=items('date').filter(x=>!x.done&&x.when>=td).sort((a,b)=>a.when.localeCompare(b.when));
+  const hz=[...next.slice(0,2).map(x=>({n:diff(td,x.when),l:x.title})),...nd.slice(0,4).map(x=>({n:x.left,l:x.title}))].sort((a,b)=>a.n-b.n);
+  $('horizon').innerHTML=hz.length?hz.map(x=>`<div class="star"><b>${x.n===0?t('today'):esc(t('dayN')(x.n))}</b><span>${esc(x.l)}</span></div>`).join(''):`<div class="empty" style="flex:1">${t('horizonEmpty')}</div>`;
+  const G=t('glance');
+  $('glance').innerHTML=[[(qd[0]+qd[1])+'/'+ALLQ.length,G[0],1],[items('date').filter(x=>x.done).length,G[1],2],[items('thanks').length,G[2],3]].map(([b,l,g])=>`<button data-go="${g}"><b>${esc(b)}</b><span>${l}</span></button>`).join('');
+  const tc=Math.min(c,2),Wh=[];L.tips[tc].forEach((x,i)=>{Wh.push({lbl:t('doLbl'),txt:x});Wh.push({lbl:t('talkLbl'),txt:L.topics[tc][i%L.topics[tc].length]})});
+  deck('whisperDeck',Wh,()=>UI.w,v=>UI.w=v,null,t('swipe'));
+
+  // know
+  if(UI.tier==null&&r.met)UI.tier=c===0?0:1;
+  const tier=UI.tier??0;
+  document.querySelectorAll('#qTabs button').forEach(b=>b.classList.toggle('on',+b.dataset.tier===tier));
+  drawMap(tier);
+  $('qProg').textContent=qd[tier]+' / '+QS[tier].length;
+  $('qProgS').textContent=t('qProgS')(tier);
+  $('qList').innerHTML=QS[tier].map(q=>{const a=!!ans(S.me,q.id),b=!!ans(S.ta,q.id);return `<button class="q" data-q="${q.id}"><i class="${a&&b?'f':a||b?'h':''}"></i><span>${esc(qT(q))}</span><small>${a&&b?t('both'):a?t('you'):b?esc(taC()):''}</small></button>`}).join('');
+
+  // dates
+  $('dateSub').textContent=t('dateSub')(c);
+  deck('ideaDeck',L.ideas[tc].map(x=>({lbl:t('ideaLbl'),txt:x})),()=>UI.idea,v=>UI.idea=v,(dir,it)=>{if(dir>0){put({id:uid(),kind:'date',title:it.txt,when:'',memo:'',done:false,ts:Date.now()});burstAt($('ideaDeck'));toast(t('lanternLit'))}},t('passPlan'));
+  const plan=items('date').filter(x=>!x.done).sort((a,b)=>(a.when||'9').localeCompare(b.when||'9'));
+  $('planned').innerHTML=plan.length?plan.map(x=>`<button class="lantern" data-date="${esc(x.id)}"><i></i><div class="grow"><b>${esc(x.title)}</b><span>${x.when?esc(fmt(x.when))+(x.when===td?t('todayS'):''):t('pickDay')}</span></div></button>`).join(''):`<div class="empty">${t('noLanterns')}</div>`;
+  const done=items('date').filter(x=>x.done).sort((a,b)=>(b.when||'').localeCompare(a.when||''));
+  $('logS').textContent=done.length?t('soFar')(done.length):'';
+  $('memories').innerHTML=done.length?done.map(x=>`<button class="lantern done" data-date="${esc(x.id)}"><i></i><div class="grow"><b>${esc(x.title)}</b><span>${esc(fmt(x.when))}${x.when&&r.met?esc(t('dayOf')(diff(r.met,x.when)+1)):''}${x.rating?' · '+'✦'.repeat(x.rating):''}${x.where?' · '+esc(x.where):''}${x.memo?' · '+esc(x.memo):''}</span></div></button>`).join(''):`<div class="empty">${t('logEmpty')}</div>`;
+
+  // bond
+  const weekly=c>=2,ci=items('checkin').sort((a,b)=>b.date.localeCompare(a.date)),wk=ci[0]&&diff(ci[0].date,td)<7;
+  $('bondT').textContent=weekly?t('weekT'):t('beatT');
+  $('bondSub').textContent=weekly?(wk?t('weekDone'):t('weekTodo')):t('beatS')(ta());
+  const labels=weekly?t('pillars'):[t('beat')];
+  const key=weekly+LANG;
+  if($('pillars').dataset.s!==key){$('pillars').dataset.s=key;$('pillars').innerHTML=labels.map((l,i)=>`<div class="pillar"><div class="track" data-p="${i}" role="slider" tabindex="0" aria-label="${esc(l)}" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${UI.vals[i]}" style="--v:${UI.vals[i]}"><i></i><b>${UI.vals[i]}</b></div><span>${esc(l)}</span></div>`).join('')}
+  $('trend').innerHTML=ci.slice(0,10).reverse().map(x=>{const v=x.sc?x.sc.reduce((a,b)=>a+b,0)/3:x.feel||0;return `<i style="height:${6+v*6}px"></i>`}).join('');
+  $('ciList').innerHTML=ci.slice(0,4).map(x=>`<div class="lantern done"><i></i><div class="grow"><b>${esc(fmt(x.date))} · ${x.sc?x.sc.join(' / '):'✦'.repeat(x.feel||0)}</b><span>${esc([x.good,x.need&&t('wish')+x.need].filter(Boolean).join(' · ')||'—')}</span></div><button class="x" data-del="${esc(x.id)}" aria-label="${t('sheet').letGo}">×</button></div>`).join('');
+  drawJar();
+
+  // celebrate
+  if(UI.ms!=null&&!msOpen(MS[UI.ms]))UI.ms=null;
+  $('medals').innerHTML=MS.map((m,i)=>{const o=msOpen(m),left=r.met?m.day-d:null;return `<button class="medal${o?' open':''}${UI.ms===i?' sel':''}" data-ms="${i}"><i>${o?'✦':esc(msS(m))}</i><b>${esc(msN(m))}</b><span>${o?(m.yearly?t('medal').every:t('medal').unlocked):left!=null?esc(t('inDays')(left)):esc(t('dayLbl')(m.day))}</span></button>`}).join('');
+  const pool=UI.ms!=null?msI(MS[UI.ms]).map(x=>({lbl:t('surLbl')(msN(MS[UI.ms])),txt:x})):om.flatMap(m=>msI(m).map(x=>({lbl:t('surLbl')(msN(m)),txt:x})));
+  $('surpriseDeck').nextElementSibling.hidden=!pool.length;
+  if(!pool.length)$('surpriseDeck').innerHTML=`<div class="card" style="cursor:default"><div class="lbl">${t('sealT')}</div><p>${esc(r.met?t('sealMet')(30-d):t('sealNo'))}</p></div>`;
+  else deck('surpriseDeck',pool,()=>UI.sur,v=>UI.sur=v,(dir,it)=>{if(dir>0){put({id:uid(),kind:'surprise',title:it.txt,when:'',done:false,ts:Date.now()});burstAt($('surpriseDeck'));toast(t('keptSecret'))}},t('passPlan'));
+  const nu=t('nudge')(ss);$('nudge').hidden=!om.length;
+  $('nudge').innerHTML=`<b class="serif" style="font-size:22px;display:block">${esc(nu[0])}</b><span class="mute">${esc(nu[1])}</span>`;
+  const sur=items('surprise').sort((a,b)=>(a.done-b.done)||(b.ts-a.ts));
+  $('surprises').innerHTML=sur.length?sur.map(x=>`<div class="lantern gift${x.done?' done':''}"><i></i><div class="grow"><b>${esc(x.title)}</b><span>${x.done?esc(t('givenOn')(fmt(x.when))):t('planned')}</span></div>${x.done?'':`<button class="pill" data-give="${esc(x.id)}">${t('given')}</button>`}<button class="x" data-del="${esc(x.id)}" aria-label="${t('sheet').letGo}">×</button></div>`).join(''):`<div class="empty">${t('surEmpty')}</div>`;
+  $('days').innerHTML=nd.length?nd.map(x=>`<div class="lantern${x.auto?' done':''}"><i></i><div class="grow"><b>${esc(x.title)}</b><span>${esc(fmt(x.next))} · ${x.left===0?t('today'):esc(t('inDays')(x.left))}${x.auto?' · '+t('auto'):''}</span></div>${x.auto?'':`<button class="x" data-del="${esc(x.id)}" aria-label="${t('sheet').letGo}">×</button>`}</div>`).join(''):`<div class="empty">${t('daysEmpty')}</div>`;
+
+  // us
+  $('peopleS').textContent=t('people')(S.ps.length,FREE_MAX);
+  $('people').innerHTML=S.ps.map((p,i)=>{const n=p.ta?.name||t('newPerson'),dd=p.rel?.met?Math.max(1,diff(p.rel.met,td)+1):0;return `<button class="person${p.id===S.cur?' on':''}" data-pp="${esc(p.id)}" aria-pressed="${p.id===S.cur}"><span class="o" style="--c:${esc(p.ta?.color||COLORS[(i+1)%COLORS.length])}">${esc(ini(p.ta?.name)||'✦')}</span><b>${esc(n)}</b><span>${dd?esc(chN(chapterOf(dd)))+'<br>'+esc(t('dayLbl')(dd)):t('notStarted')}</span></button>`}).join('')+`<button class="person add" data-addp="1"><span class="o">+</span><b>${t('addP')}</b>${S.ps.length>=FREE_MAX?`<span class="lock">${t('plusTag')}</span>`:`<span>&nbsp;</span>`}</button>`;
+  $('who').innerHTML=`<i style="--c:${esc(S.ta?.color||COLORS[1])}">${esc(ini(S.ta?.name)||'✦')}</i><span>${t('withW')} <b>${esc(S.ta?.name||t('newPerson'))}</b> · ${r.met?esc(chN(c))+' · '+esc(t('dayLbl')(d)):t('notStarted')}</span>`;
+  $('who').setAttribute('aria-label',$('who').textContent);
+  $('soulMe').innerHTML=soulHTML(S.me,'me');$('soulTa').innerHTML=soulHTML(S.ta,'ta');
+  const qa=ALLQ.filter(q=>!q.field&&(ans(S.me,q.id)||ans(S.ta,q.id)));
+  $('qaS').textContent=qa.length?t('fromKnow'):'';
+  $('qaList').innerHTML=qa.length?qa.map(q=>`<div><b>${esc(qT(q))}</b>${ans(S.me,q.id)?`<p><em>${esc(me()||t('you0'))}</em>${esc(ans(S.me,q.id))}</p>`:''}${ans(S.ta,q.id)?`<p><em>${esc(taC())}</em>${esc(ans(S.ta,q.id))}</p>`:''}</div>`).join(''):`<div><p class="mute">${t('qaEmpty')}</p></div>`;
+  $('shardT').textContent=t('littleThings')(ta());
+  $('catChips').innerHTML=CATS.map(k=>`<button class="pill${k===UI.noteCat?' on':''}" data-cat="${k}">${esc(catT(k))}</button>`).join('');
+  const ns=items('note').sort((a,b)=>b.ts-a.ts);
+  $('shards').innerHTML=ns.length?ns.map(n=>`<span class="shard"><em>${esc(catT(n.cat))}</em><span>${esc(n.text)}</span><button class="x" data-del="${esc(n.id)}" aria-label="${t('sheet').letGo}">×</button></span>`).join(''):`<div class="empty" style="width:100%">${t('notesEmpty')}</div>`;
+  document.querySelectorAll('#dots button').forEach(b=>b.classList.toggle('on',+b.dataset.go===UI.realm));
+  askHint();renderSettings();
+}
+function sinceSurprise(){const g=items('surprise').filter(x=>x.done&&x.when).sort((a,b)=>b.when.localeCompare(a.when))[0];return g?diff(g.when,today()):null}
+function soulHTML(p,who){
+  const c=p?.color||COLORS[who==='me'?0:1];
+  if(!p?.name)return `<span class="o" style="--c:${c}">+</span><div class="grow"><b>${who==='me'?t('you0'):t('person0')}</b><div class="meta">${who==='me'?t('youMeta'):t('taMeta')}</div></div>`;
+  const r=R(),n=ALLQ.filter(q=>ans(p,q.id)).length;
+  const meta=[p.birthday&&fmt(p.birthday)+' · '+zodiac(p.birthday),p.mbti,p.lang&&langT(p.lang),p.likes&&'♡ '+p.likes,p.dislikes&&'✕ '+p.dislikes,who==='ta'&&r.met&&t('metOn')(fmtY(r.met)),n&&t('answers')(n)].filter(Boolean);
+  return `<span class="o" style="--c:${esc(c)}">${esc(ini(p.name))}</span><div class="grow"><b>${esc(p.name)}</b><div class="meta">${esc(meta.join('  ·  ')||t('tapMore'))}</div>${p.bio?`<div class="meta" style="margin-top:4px;color:var(--ink)">“${esc(p.bio)}”</div>`:''}</div>`;
+}
+function nextDays(){
+  const td=today(),y=+td.slice(0,4),out=[],r=R(),auto=[];
+  if(S.me?.birthday)auto.push({id:'_bme',title:me()?t('bday')(me()):t('yourBday'),date:S.me.birthday,yearly:1,auto:1});
+  if(S.ta?.birthday)auto.push({id:'_bta',title:t('bday')(taC()),date:S.ta.birthday,yearly:1,auto:1});
+  if(r.met)auto.push({id:'_met',title:t('metDay'),date:r.met,yearly:1,auto:1});
+  [...items('day'),...auto].forEach(x=>{let n=x.date;if(x.yearly){n=y+x.date.slice(4);if(n<td)n=(y+1)+x.date.slice(4)}if(n>=td&&!(x.auto&&n===x.date))out.push({...x,next:n,left:diff(td,n)})});
+  if(r.met){const k=dayNo(),m=[30,90,100,365,1000,1095,1825].find(v=>v>=k)||Math.ceil(k/365)*365,dd=parse(r.met);dd.setDate(dd.getDate()+m-1);const ns=ymd(dd);if(!out.some(o=>o.next===ns)){const mm=MS.find(x=>x.day===m);out.push({id:'_ms',title:t('msDay')(m,mm&&msN(mm)),next:ns,left:diff(td,ns),auto:1})}}
+  return out.sort((a,b)=>a.left-b.left);
+}
+
+/* ================= constellation ================= */
+const PTS=[[30,170],[70,120],[110,150],[140,90],[185,120],[215,60],[255,95],[290,40],[270,160],[220,195]];
+function drawMap(tier){
+  const L=QS[tier];
+  $('skyMap').innerHTML=`<svg viewBox="0 0 320 230" role="group">
+  <polyline points="${PTS.slice(0,L.length).map(p=>p.join(',')).join(' ')}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-dasharray="3 4"/>
+  ${L.map((q,i)=>{const [x,y]=PTS[i],lv=(ans(S.me,q.id)?1:0)+(ans(S.ta,q.id)?1:0);
+    return `<g class="st" data-q="${q.id}" tabindex="0" role="button" aria-label="${esc(qT(q))}">
+      ${lv?`<circle cx="${x}" cy="${y}" r="${lv===2?18:11}" fill="rgba(255,230,170,${lv===2?.35:.2})"><animate attributeName="r" values="${lv===2?'16;20;16':'10;12;10'}" dur="${3+i%3}s" repeatCount="indefinite"/></circle>`:''}
+      <circle class="hit" cx="${x}" cy="${y}" r="16" fill="transparent"/>
+      <circle cx="${x}" cy="${y}" r="${lv===2?6:lv?4.5:3}" fill="${lv?'#fff':'none'}" stroke="#fff" stroke-width="${lv?0:1.2}" opacity="${lv?1:.7}"/></g>`}).join('')}</svg>`;
+}
+function editQ(id){
+  const q=ALLQ.find(x=>x.id===id);if(!q)return;const Sh=t('sheet');
+  const inp=(who,v)=>{const nm=who==='me'?(me()||t('you0')):taC();
+    if(q.type==='date')return `<label for="qa-${who}">${esc(nm)}</label><input class="field" type="date" id="qa-${who}" name="${who}" value="${esc(v)}">`;
+    if(q.type==='lang')return `<label for="qa-${who}">${esc(nm)}</label><select class="field" id="qa-${who}" name="${who}">${LANGS.map(l=>`<option value="${l}"${l===v?' selected':''}>${l?esc(langT(l)):Sh.notSure}</option>`).join('')}</select>`;
+    return `<label for="qa-${who}">${esc(nm)}</label><textarea class="field" id="qa-${who}" name="${who}" placeholder="${who==='me'?Sh.ansMe:Sh.ansTa}">${esc(v)}</textarea>`};
+  const val=p=>q.field?(p?.[q.field]||ans(p,q.id)):ans(p,q.id);
+  const tier=QS[0].includes(q)?0:1;
+  form.dataset.del='';
+  sheet(`<div class="mute">${t(tier?'tier1':'tier0')}</div><h4>${esc(qT(q))}</h4>${inp('me',val(S.me))}${inp('ta',val(S.ta))}<p class="mute" style="margin-top:12px">${Sh.qNote}</p>`,fd=>{
+    const before=(ans(S.me,q.id)?1:0)+(ans(S.ta,q.id)?1:0);
+    ['me','ta'].forEach(w=>{const v=(fd.get(w)||'').trim();const p={...(S[w]||{})};p.qa={...(p.qa||{})};if(v)p.qa[q.id]=v;else delete p.qa[q.id];if(q.field&&v)p[q.field]=v;setDoc(w,p)});
+    const after=(ans(S.me,q.id)?1:0)+(ans(S.ta,q.id)?1:0);
+    if(after>before){const g=$('skyMap').querySelector(`[data-q="${q.id}"]`);g&&burstAt(g,after===2?70:35);toast(after===2?t('star2'):t('star1'))}
+  });
+}
+
+/* ================= swipe deck ================= */
+function deck(id,list,get,set,onSwipe,hint){
+  const el=$(id),i=get()%list.length,a=list[i],b=list[(i+1)%list.length],hs=hint.split('·');
+  el.innerHTML=`<div class="card back"><div class="lbl">${esc(b.lbl)}</div><p>${esc(b.txt)}</p></div><div class="card" tabindex="0"><div class="lbl">${esc(a.lbl)}</div><p>${esc(a.txt)}</p><div class="sw"><span>${esc(hs[0])}</span><span>${esc(hs[1]||'')}</span></div></div>`;
+  const card=el.lastElementChild;
+  const fly=dir=>{card.style.transform=`translateX(${dir*130}%) rotate(${dir*18}deg)`;card.style.opacity=0;setTimeout(()=>{set(get()+1);onSwipe&&onSwipe(dir,a);render()},MOTION?260:0)};
+  el.fly=fly;
+  let x0=null,dx=0;
+  card.addEventListener('pointerdown',e=>{x0=e.clientX;dx=0;card.setPointerCapture(e.pointerId);card.classList.add('drag')});
+  card.addEventListener('pointermove',e=>{if(x0==null)return;dx=e.clientX-x0;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`});
+  const up=()=>{if(x0==null)return;x0=null;card.classList.remove('drag');if(Math.abs(dx)>90)fly(Math.sign(dx));else card.style.transform=''};
+  card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
+  card.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.stopPropagation();fly(e.key==='ArrowRight'?1:-1)}});
+}
+$('ideaYes').onclick=()=>$('ideaDeck').fly(1);$('ideaNo').onclick=()=>$('ideaDeck').fly(-1);
+$('surYes').onclick=()=>$('surpriseDeck').fly?.(1);$('surNo').onclick=()=>$('surpriseDeck').fly?.(-1);
+
+/* ================= hold to light ================= */
+function holdable(el,ring,ms,done){
+  let t0=0,raf=0;
+  const tick=()=>{const p=Math.min(1,(performance.now()-t0)/ms);ring.style.setProperty('--p',p);if(p>=1){stop();done(el);return}raf=requestAnimationFrame(tick)};
+  const stop=()=>{cancelAnimationFrame(raf);t0=0;ring.style.setProperty('--p',0)};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();t0=performance.now();raf=requestAnimationFrame(tick)});
+  ['pointerup','pointerleave','pointercancel'].forEach(k=>el.addEventListener(k,()=>{if(t0)stop()}));
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+}
+const warmth=()=>{put({id:uid(),kind:'thanks',text:'',date:today(),ts:Date.now()});burstAt($('bond'),90);toast(t('lightTo')(ta()))};
+holdable($('bond'),$('bondRing'),900,warmth);
+$('bond').tabIndex=0;$('bond').setAttribute('role','button');
+$('bond').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();warmth()}});
+
+/* ================= inputs ================= */
+$('beginGo').onclick=()=>{
+  const dt=$('beginDate').value;if(!dt)return $('beginDate').focus();
+  if(dt>today()){toast(t('future'));return}
+  const n=$('beginName').value.trim();
+  if(n)setDoc('ta',{...(S.ta||{}),name:n});
+  setDoc('rel',{...R(),met:dt});UI.tier=null;render();burstAt($('bond'),100);toast(t('nowIn')(ch()+1,chN(ch())));
+};
+function setPillar(tr,v){v=Math.max(1,Math.min(5,v));UI.vals[+tr.dataset.p]=v;tr.style.setProperty('--v',v);tr.querySelector('b').textContent=v;tr.setAttribute('aria-valuenow',v)}
+$('pillars').addEventListener('pointerdown',e=>{
+  const tr=e.target.closest('.track');if(!tr)return;tr.setPointerCapture(e.pointerId);
+  const mv=ev=>{const r=tr.getBoundingClientRect();setPillar(tr,Math.ceil((1-(ev.clientY-r.top)/r.height)*5))};
+  mv(e);const end=()=>{tr.removeEventListener('pointermove',mv);tr.removeEventListener('pointerup',end)};
+  tr.addEventListener('pointermove',mv);tr.addEventListener('pointerup',end);
+});
+$('pillars').addEventListener('keydown',e=>{const tr=e.target.closest('.track');if(!tr)return;if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();setPillar(tr,UI.vals[+tr.dataset.p]+(e.key==='ArrowUp'?1:-1))}});
+$('ciSave').onclick=()=>{
+  const g=$('ciGood').value.trim(),n=$('ciNeed').value.trim();
+  put(ch()>=2?{id:uid(),kind:'checkin',stage:'steady',date:today(),sc:UI.vals.slice(0,3),good:g,need:n,ts:Date.now()}:{id:uid(),kind:'checkin',stage:'early',date:today(),feel:UI.vals[0],good:g,need:n,ts:Date.now()});
+  $('ciGood').value='';$('ciNeed').value='';burstAt($('pillars'));toast(t('kept'));
+};
+function drawJar(){
+  const n=items('thanks').length,k=Math.min(n,40);let dots='';
+  for(let i=0;i<k;i++){const a=(i*137.5)%360*Math.PI/180,rr=8+((i*53)%38),x=75+Math.cos(a)*rr*.9,y=140-(i/40)*80-((i*29)%18);dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${3+(i%3)}" fill="#fff6d8"><animate attributeName="opacity" values="1;.4;1" dur="${2+(i%5)*.6}s" repeatCount="indefinite"/></circle>`}
+  $('jarSvg').innerHTML=`<defs><radialGradient id="jg"><stop offset="0" stop-color="#fff2c0" stop-opacity="${Math.min(.8,.15+n*.03)}"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="75" cy="120" rx="70" ry="60" fill="url(#jg)"/><rect x="52" y="18" width="46" height="14" rx="5" fill="rgba(255,255,255,.35)"/>
+  <path d="M56 32h38v10c18 8 30 26 30 52v52c0 14-10 24-24 24H50c-14 0-24-10-24-24V94c0-26 12-44 30-52z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+  <path d="M40 80c-4 10-5 30-4 50" stroke="rgba(255,255,255,.4)" stroke-width="3" stroke-linecap="round" fill="none"/>
+  ${dots}<text x="75" y="176" text-anchor="middle" fill="#fffaf2" font-size="13" font-family="Nunito,'Noto Sans SC'">${esc(t('jarLights')(n))}</text>`;
+}
+$('jar').onclick=()=>{
+  const j=$('jar');j.classList.remove('shake');void j.offsetWidth;j.classList.add('shake');
+  const x=items('thanks').filter(v=>v.text);
+  $('reveal').textContent=x.length?'“'+x[Math.floor(Math.random()*x.length)].text+'”':items('thanks').length?t('jarSilent'):t('jarEmpty');
+  burstAt(j,30);
+};
+const addThanks=()=>{const v=$('thankIn').value.trim();if(!v)return $('thankIn').focus();put({id:uid(),kind:'thanks',text:v,date:today(),ts:Date.now()});$('thankIn').value='';burstAt($('jar'),40);toast(t('intoJar'))};
+$('thankAdd').onclick=addThanks;
+$('dayD').value=today();
+$('dayAdd').onclick=()=>{const v=$('dayT').value.trim();if(!v)return $('dayT').focus();put({id:uid(),kind:'day',title:v,date:$('dayD').value||today(),yearly:true,ts:Date.now()});$('dayT').value='';toast(t('yearly'))};
+const addCustom=()=>{const v=$('customDate').value.trim();if(!v)return $('customDate').focus();put({id:uid(),kind:'date',title:v,when:'',memo:'',done:false,ts:Date.now()});$('customDate').value='';toast(t('lanternLit'))};
+$('customAdd').onclick=addCustom;
+const addNoteIn=()=>{const v=$('noteIn').value.trim();if(!v)return $('noteIn').focus();put({id:uid(),kind:'note',cat:UI.noteCat,text:v,ts:Date.now()});$('noteIn').value='';toast(t('remembered'))};
+$('noteAdd').onclick=addNoteIn;
+[['thankIn',addThanks],['customDate',addCustom],['noteIn',addNoteIn],['dayT',()=>$('dayAdd').click()],['beginName',()=>$('beginGo').click()]].forEach(([i,f])=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();f()}}));
+
+/* ================= sheets ================= */
+const dlg=$('dlg'),form=$('dlgForm');let onOk=null;
+function sheet(html,ok,extra){const Sh=t('sheet');form.innerHTML=html+`<div class="row" style="margin-top:20px">${extra||''}<button class="btn ghost grow" value="cancel" formnovalidate>${Sh.close}</button><button class="btn grow" value="ok">${Sh.save}</button></div>`;onOk=ok;dlg.showModal();dlg.scrollTop=0}
+form.addEventListener('submit',e=>{const v=e.submitter?.value;if(v==='rmp'){if(!e.submitter.dataset.arm){e.preventDefault();e.submitter.dataset.arm='1';e.submitter.textContent=t('removeP2');return}removeP();return}if(v==='ok'&&onOk&&onOk(new FormData(form))===false)e.preventDefault();if(v==='del'&&form.dataset.del){del(form.dataset.del);toast(t('letGone'))}});
+form.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;e.preventDefault();const g=b.parentElement,cum=g.classList.contains('rate');g.querySelectorAll('[data-pick]').forEach(x=>x.classList.toggle('on',cum?+x.dataset.pick<=+b.dataset.pick:x===b));g.nextElementSibling.value=b.dataset.pick});
+function editSoul(who){
+  const p=(who==='me'?S.me:S.ta)||{},r=R(),color=p.color||COLORS[who==='me'?0:1],Sh=t('sheet');
+  form.dataset.del='';
+  sheet(`<h4>${who==='me'?Sh.yourLight:Sh.theirLight}</h4>
+  <label>${Sh.glow}</label><div class="swatches">${COLORS.map(c=>`<button type="button" data-pick="${c}" class="${c===color?'on':''}" style="background:${c};color:${c}" aria-label="${c}"></button>`).join('')}</div><input type="hidden" name="color" value="${color}">
+  <label for="pN">${Sh.name}</label><input class="field" id="pN" name="name" value="${esc(p.name||'')}" placeholder="${who==='me'?Sh.nameMe:Sh.nameTa}">
+  <div class="grid2"><div><label for="pB">${Sh.bday}</label><input class="field" type="date" id="pB" name="birthday" value="${esc(p.birthday||'')}"></div><div><label for="pM">${Sh.mbti}</label><input class="field" id="pM" name="mbti" value="${esc(p.mbti||'')}" placeholder="INFP" maxlength="6"></div></div>
+  <label for="pL">${Sh.lang}</label><select class="field" id="pL" name="lang">${LANGS.map(l=>`<option value="${l}"${l===(p.lang||'')?' selected':''}>${l?esc(langT(l)):Sh.notSure}</option>`).join('')}</select>
+  <label for="pLk">${Sh.likes}</label><input class="field" id="pLk" name="likes" value="${esc(p.likes||'')}">
+  <label for="pDk">${Sh.dislikes}</label><input class="field" id="pDk" name="dislikes" value="${esc(p.dislikes||'')}">
+  <label for="pBio">${Sh.bio}</label><input class="field" id="pBio" name="bio" value="${esc(p.bio||'')}" placeholder="${who==='me'?Sh.bioMe:Sh.bioTa}">
+  ${who==='ta'?`<label for="pMet">${Sh.met}</label><input class="field" type="date" id="pMet" name="met" value="${esc(r.met||'')}"><p class="mute" style="margin:6px 0 0">${Sh.metNote}</p>`:''}`,fd=>{
+    const g=k=>(fd.get(k)||'').trim();
+    const np={...p,name:g('name'),birthday:g('birthday'),mbti:g('mbti').toUpperCase(),lang:g('lang'),likes:g('likes'),dislikes:g('dislikes'),bio:g('bio'),color:g('color')};
+    if(!np.name){toast(Sh.nameFirst);return false}
+    np.qa={...(np.qa||{})};if(np.birthday)np.qa.bday=np.birthday;if(np.lang)np.qa.lang=np.lang;
+    setDoc(who,np);
+    if(who==='ta'&&g('met')!==(r.met||'')){if(g('met')>today()){toast(t('future'));return}setDoc('rel',{...r,met:g('met')});toast(t('nowIn')(ch()+1,chN(ch())))}
+    burstAt(who==='me'?$('soulMe'):$('soulTa'),40);
+  },who==='ta'&&S.ps.length>1?`<button class="btn ghost" value="rmp" formnovalidate>${t('removeP')}</button>`:'');
+}
+function editDate(id){
+  const d=S.items.find(x=>x.id===id);if(!d)return;const Sh=t('sheet');
+  form.dataset.del=id;
+  sheet(`<h4>${esc(d.title)}</h4>
+  <label for="dW">${Sh.when}</label><input class="field" type="date" id="dW" name="when" value="${esc(d.when||'')}">
+  <label>${d.done?Sh.howFelt:Sh.rateIt}</label><div class="rate">${[1,2,3,4,5].map(i=>`<button type="button" data-pick="${i}" class="${i<=(d.rating||0)?'on':''}">✦</button>`).join('')}</div><input type="hidden" name="rating" value="${d.rating||0}">
+  <label for="dWh">${Sh.where}</label><input class="field" id="dWh" name="where" value="${esc(d.where||'')}" placeholder="${Sh.wherePh}">
+  <label for="dM">${Sh.moment}</label><textarea class="field" id="dM" name="memo" placeholder="${Sh.momentPh}">${esc(d.memo||'')}</textarea>`,fd=>{
+    const rt=+fd.get('rating')||0;
+    put({...d,when:fd.get('when')||(rt?today():''),rating:rt,done:rt>0||d.done,where:(fd.get('where')||'').trim(),memo:fd.get('memo').trim()});
+    if(rt&&!d.done)toast(Sh.toLog);
+  },`<button class="btn ghost" value="del" formnovalidate>${Sh.letGo}</button>`);
+}
+
+/* ================= Juno ================= */
+let sample=null;
+const MIRA={mode:lsGet('nexa.mode')||'scholar',log:[],busy:false};
+const profTxt=(p,w)=>{if(!p?.name)return'';const qa=ALLQ.filter(q=>!q.field&&ans(p,q.id)).map(q=>q.en+' '+ans(p,q.id)).join(' | ');return `${w}: ${p.name}${p.birthday?', born '+p.birthday+' ('+zodiac(p.birthday,1)+')':''}${p.mbti?', '+p.mbti:''}${p.lang?', feels loved through '+p.lang:''}${p.likes?', loves '+p.likes:''}${p.dislikes?', dislikes '+p.dislikes:''}${p.bio?'. '+p.bio:''}${qa?'. Answers: '+qa:''}`};
+function miraSystem(){
+  const c=ch(),d=dayNo();
+  const notes=items('note').slice(-30).map(n=>'- ['+catKey(n.cat)+'] '+n.text).join('\n');
+  const style=MIRA.mode==='scholar'?'Lean on science: draw on relationship psychology and research (for example Gottman\'s work, attachment theory, love languages, self-disclosure research), name the idea briefly in plain words, and turn it into concrete steps. No citation lists, no jargon walls.':'Lean on the stars: speak through astrology (their sun signs and elements), tarot-like imagery, the moon and seasons, and MBTI types where known. Keep it poetic but warm and practical, ending with one grounded thing they can actually do. Treat it as reflection and play, never as certainty or fate.';
+  return `You are Juno, the user's warm, honest friend inside NEXA, a relationship app. Talk like a close friend texting back: casual, caring, a little playful, always on their side but honest when it matters.
+${style}
+${d?`The couple met ${d} days ago: chapter ${c+1} "${CH[c].en[0]}" (${CH[c].en[1]})`:'They have not set the day they met.'} ${items('date').filter(x=>x.done).length} dates logged.
+${[profTxt(S.me,'User'),profTxt(S.ta,'Partner')].filter(Boolean).join('\n')}
+${notes?'Notes the user keeps about their partner:\n'+notes:''}
+${ZH()?'The app is set to Chinese: reply in natural, everyday Simplified Chinese unless the user writes in another language.':'Reply in the same language the user writes in.'} Keep it under 200 words (or 300 Chinese characters), no headings or bold. If they want to send a message, give 1-2 lines they can use as-is. Respect both people's boundaries; if you notice control, threats or abuse, gently encourage them to stay safe and seek real help.`;
+}
+function miraRender(){
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===MIRA.mode));
+  const L=$('miraLog');
+  L.innerHTML=MIRA.log.length?'':`<p class="hello-m">${esc(t('junoHello')(MIRA.mode))}</p>`;
+  MIRA.log.forEach(m=>{const e=document.createElement('div');e.className='msg '+(m.role==='user'?'u':'a')+(m.mode==='mystic'?' myst':'');e.textContent=m.content;L.appendChild(e)});
+  L.scrollTop=L.scrollHeight;
+  const set=t('chips')[Math.min(UI.realm,5)];
+  $('miraChips').innerHTML=set.map(x=>`<button class="pill" data-mq="${esc(x)}">${esc(x)}</button>`).join('');
+}
+function panel(id,on){$(id).classList.toggle('open',on);$('miraVeil').classList.toggle('open',on||['mira','settings','plus'].some(x=>$(x).classList.contains('open')));$(id).setAttribute('aria-hidden',String(!on))}
+function miraOpen(on){panel('mira',on);if(on){miraRender();setTimeout(()=>$('miraQ').focus({preventScroll:true}),350)}}
+async function miraAsk(q){
+  q=(q||$('miraQ').value).trim();if(!q||MIRA.busy)return;
+  if(!sample){toast(t('junoOff'));return}
+  MIRA.busy=true;$('miraGo').disabled=true;$('miraQ').value='';
+  MIRA.log.push({role:'user',content:q});
+  const a={role:'assistant',content:'…',mode:MIRA.mode};MIRA.log.push(a);miraRender();
+  const el=$('miraLog').lastElementChild;
+  const h=MIRA.log.slice(0,-1).slice(-8);while(h.length&&h[0].role!=='user')h.shift();
+  const hist=h.map(m=>({role:m.role,content:m.content}));
+  hist[0].content=miraSystem()+'\n\nUser: '+hist[0].content;
+  try{const r=await sample(hist,{onText:({text})=>{a.content=text;el.textContent=text;$('miraLog').scrollTop=1e9},cache:false});a.content=r.text;el.textContent=r.text;burstAt($('fab'),20)}
+  catch(e){a.content=e?.code==='rate_limited'?t('junoBusy'):e?.code==='not_granted'?t('junoPerm'):t('junoFail');el.textContent=a.content}
+  finally{MIRA.busy=false;$('miraGo').disabled=false}
+}
+$('miraGo').onclick=()=>miraAsk();
+$('miraQ').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();miraAsk()}});
+$('miraX').onclick=()=>miraOpen(false);
+$('miraVeil').onclick=()=>{miraOpen(false);panel('settings',false);panel('plus',false)};
+function plusOpen(on){panel('plus',on);if(on){$('plusList').innerHTML=t('plusL').map(x=>`<li>${esc(x)}</li>`).join('');$('plusGo').textContent=t('plusGo')}}
+$('plusX').onclick=$('plusNo').onclick=()=>plusOpen(false);
+$('plusGo').onclick=()=>{burstAt($('plusGo'),30);toast(t('plusSoon'))};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('mira').classList.contains('open'))miraOpen(false);if($('plus').classList.contains('open')){plusOpen(false);return}if($('settings').classList.contains('open'))panel('settings',false)}});
+$('mira').addEventListener('click',e=>{const c=e.target.closest('[data-mq]');if(c)miraAsk(c.dataset.mq)});
+document.addEventListener('click',e=>{const m=e.target.closest('[data-mode]');if(m){MIRA.mode=m.dataset.mode;lsSet('nexa.mode',MIRA.mode);miraRender()}});
+const askHint=()=>{const h=t('hints')[Math.min(UI.realm,5)];$('fabS').innerHTML='<em>Juno</em> · '+esc(h);$('fab').setAttribute('aria-label','Juno: '+h)};
+const setFold=min=>{$('askwrap').classList.toggle('min',min);document.body.classList.toggle('bar',!min);lsSet('nexa.askmin',min?'1':null);if($('setBar'))$('setBar').checked=!min};
+setFold(lsGet('nexa.askmin')==='1');
+$('fold').addEventListener('click',()=>setFold(true));
+$('fab').addEventListener('click',()=>{if($('askwrap').classList.contains('min')){setFold(false);return}burstAt($('fab'),18);miraOpen(true)});
+
+/* ================= settings ================= */
+let eraseArm=false;
+function renderSettings(){
+  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
+  $('setMet').value=R().met||'';
+  $('setChap').textContent=R().met?t('chapter')(ch()+1,chN(ch())):'—';
+  $('setBar').checked=!$('askwrap').classList.contains('min');
+  $('setMotion').checked=MOTION;
+  const A=window.claude?.account;$('acctGuest').hidden=!!A;$('acctIn').hidden=!A;if(A)$('acctWho').textContent=A.label||'';
+  $('setPeople').textContent=S.ps.length+' / '+FREE_MAX;
+  $('setSave').textContent=col?t('savedClaude'):t('savedLocal');
+  $('eraseL').textContent=eraseArm?t('sErase2'):t('sErase');
+}
+$('gear').onclick=()=>{eraseArm=false;renderSettings();panel('settings',true)};
+$('acctOut').onclick=()=>window.claude?.account?.signOut?.();
+$('setX').onclick=()=>panel('settings',false);
+$('settings').addEventListener('click',e=>{const l=e.target.closest('[data-lang]');if(!l)return;LANG=l.dataset.lang;lsSet('nexa.lang',LANG);applyWords();render();miraRender();burstAt(l,30)});
+$('setMet').addEventListener('change',()=>{const v=$('setMet').value;if(!v)return;if(v>today()){toast(t('future'));$('setMet').value=R().met||'';return}setDoc('rel',{...R(),met:v});UI.tier=null;render();toast(t('nowIn')(ch()+1,chN(ch())))});
+$('setBar').addEventListener('change',()=>setFold(!$('setBar').checked));
+$('setMotion').addEventListener('change',()=>{MOTION=$('setMotion').checked;lsSet('nexa.motion',MOTION?null:'off');if(MOTION)requestAnimationFrame(frame);else frame(0)});
+$('setCopy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S,null,2));toast(t('copied'))}catch(e){toast(t('copyFail'))}};
+$('setErase').onclick=async()=>{
+  if(!eraseArm){eraseArm=true;renderSettings();setTimeout(()=>{eraseArm=false;renderSettings()},4000);return}
+  eraseArm=false;const old=S.items.map(x=>x.id);S.ps.forEach(p=>{S.cur=p.id;lsSet(msKey(),null)});S={me:null,ta:null,rel:null,items:[],ps:null,cur:null};norm();saveLocal();
+  if(col)await remote('partners',null);
+  if(col){for(const id of [...old,'me','partner','rel'])await remote(id,null)}
+  UI.tier=null;UI.ms=null;$('beginName').value='';render();panel('settings',false);toast(t('erased'));
+};
+
+/* ================= navigation ================= */
+const realms=$('realms'),N=6;
+function go(i){UI.realm=i;realms.scrollTo({left:i*realms.clientWidth,behavior:MOTION?'smooth':'auto'})}
+const onScroll=()=>{const p=realms.scrollLeft/Math.max(1,realms.clientWidth);sky.p=p;const i=Math.round(p);if(i!==UI.realm){UI.realm=i;askHint()}document.querySelectorAll('#dots button').forEach(b=>b.classList.toggle('on',+b.dataset.go===UI.realm));if(!MOTION)frame(0)};
+realms.addEventListener('scroll',onScroll,{passive:true});
+addEventListener('keydown',e=>{if(dlg.open||$('mira').classList.contains('open')||$('plus').classList.contains('open')||$('settings').classList.contains('open')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)||e.target.closest?.('.card,.track'))return;if(e.key==='ArrowRight')go(Math.min(N-1,UI.realm+1));if(e.key==='ArrowLeft')go(Math.max(0,UI.realm-1))});
+addEventListener('resize',()=>realms.scrollLeft=UI.realm*realms.clientWidth);
+document.addEventListener('click',e=>{
+  const tg=e.target.closest('[data-pp],[data-addp],[data-plus],[data-go],[data-del],[data-edit],[data-date],[data-cat],[data-q],[data-tier],[data-ms],[data-give]');if(!tg||tg.closest('dialog'))return;
+  const d=tg.dataset;
+  if(d.pp){pickP(d.pp)}
+  else if(d.addp!=null)addP();
+  else if(d.plus!=null)plusOpen(true);
+  else if(d.go!=null){panel('settings',false);go(+d.go)}
+  else if(d.del){del(d.del);toast(t('letGone'))}
+  else if(d.edit)editSoul(d.edit);
+  else if(d.date)editDate(d.date);
+  else if(d.q)editQ(d.q);
+  else if(d.tier!=null){UI.tier=+d.tier;render()}
+  else if(d.ms){const m=MS[+d.ms];if(msOpen(m)){UI.ms=UI.ms===+d.ms?null:+d.ms;UI.sur=0;render();burstAt(tg,30)}else toast(t('unlocksOn')(msN(m),m.day))}
+  else if(d.give){const x=S.items.find(i=>i.id===d.give);if(x){put({...x,done:true,when:today()});burstAt(tg,60);toast(t('surGiven'))}}
+  else if(d.cat){UI.noteCat=d.cat;render();$('noteIn').focus()}
+});
+$('skyMap').addEventListener('keydown',e=>{const g=e.target.closest('[data-q]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();editQ(g.dataset.q)}});
+
+/* ================= sky canvas ================= */
+const PAL=[[[40,52,110],[200,140,170],[240,184,150]],[[10,14,48],[34,44,110],[96,90,160]],[[52,96,170],[120,170,220],[232,196,160]],[[52,44,110],[150,130,200],[230,190,190]],[[60,50,120],[190,140,160],[245,195,135]],[[18,44,80],[56,116,150],[150,200,210]]];
+const NIGHT=[0,1,0,0,0,0];
+const sky={p:0};
+const cv=$('sky'),cx=cv.getContext('2d');
+let Wd=0,H=0,clouds=[],motes=[],bursts=[],looping=false;
+function size(){const DPR=Math.min(2,devicePixelRatio||1);Wd=innerWidth;H=innerHeight;cv.width=Wd*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);if(!MOTION)frame(0)}
+for(let i=0;i<14;i++)clouds.push({x:Math.random(),y:.25+Math.random()*.7,r:60+Math.random()*120,v:.00002+Math.random()*.00005,l:Math.random()});
+for(let i=0;i<80;i++)motes.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,v:.00004+Math.random()*.0001,ph:Math.random()*6});
+const mix=(a,b,f)=>a.map((v,i)=>Math.round(v+(b[i]-v)*f));
+function burstAt(el,n=60){if(!MOTION||!el)return;const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=1+Math.random()*4;bursts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1.5,life:1,r:1+Math.random()*2.5})}}
+function frame(tm){
+  const p=Math.max(0,Math.min(N-1,sky.p)),i=Math.floor(p),f=p-i,A=PAL[i],B=PAL[Math.min(N-1,i+1)];
+  const c=[0,1,2].map(k=>mix(A[k],B[k],f)),night=NIGHT[i]+(NIGHT[Math.min(N-1,i+1)]-NIGHT[i])*f;
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgb(${c[0]})`);g.addColorStop(.55,`rgb(${c[1]})`);g.addColorStop(1,`rgb(${c[2]})`);
+  cx.fillStyle=g;cx.fillRect(0,0,Wd,H);
+  const sg=cx.createRadialGradient(Wd*.5,H*.95,0,Wd*.5,H*.95,Math.max(Wd,H)*.7);sg.addColorStop(0,`rgba(255,240,200,${.45*(1-night*.6)})`);sg.addColorStop(1,'rgba(255,240,200,0)');cx.fillStyle=sg;cx.fillRect(0,0,Wd,H);
+  for(const k of clouds){if(MOTION){k.x+=k.v;if(k.x>1.3)k.x=-.3}
+    const x=((k.x-p*.08*(0.5+k.l))%1.6+1.6)%1.6*Wd-.3*Wd,y=k.y*H,r=k.r*(Wd>700?1.4:1);
+    const cg=cx.createRadialGradient(x,y,0,x,y,r),a=(.18+k.l*.18)*(1-night*.75);
+    cg.addColorStop(0,`rgba(255,250,245,${a})`);cg.addColorStop(1,'rgba(255,250,245,0)');cx.fillStyle=cg;cx.beginPath();cx.ellipse(x,y,r*1.8,r*.6,0,0,Math.PI*2);cx.fill()}
+  for(const m of motes){if(MOTION){m.y-=m.v;if(m.y<-.02){m.y=1.02;m.x=Math.random()}}
+    const tw=.5+.5*Math.sin(tm*.002+m.ph);cx.fillStyle=`rgba(255,246,215,${.25+tw*.6})`;cx.beginPath();cx.arc(m.x*Wd+Math.sin(tm*.0005+m.ph)*8,m.y*H,m.r*(1+night*.6),0,Math.PI*2);cx.fill()}
+  cx.globalCompositeOperation='lighter';bursts=bursts.filter(b=>b.life>0);
+  for(const b of bursts){b.x+=b.vx;b.y+=b.vy;b.vy-=.02;b.vx*=.98;b.life-=.012;cx.fillStyle=`rgba(255,226,160,${b.life})`;cx.beginPath();cx.arc(b.x,b.y,b.r*(1+b.life),0,Math.PI*2);cx.fill()}
+  cx.globalCompositeOperation='source-over';
+  if(MOTION&&tm!==0)requestAnimationFrame(frame);
+}
+size();addEventListener('resize',size);
+if(MOTION)requestAnimationFrame(frame);else frame(0);
+
+/* ================= quiet background save to the Claude account ================= */
+async function sync(){
+  const cl=window.claude;if(!cl?.use)return;
+  try{
+    const [db,u]=await Promise.all([cl.use('db'),cl.use('user')]);
+    const id=db&&u?await u.id():null;if(!id)return;
+    const c=db.collection('data/users/'+id);
+    const snap=await c.get();if(snap.metadata?.fromCache)return;
+    const docs=Object.fromEntries(snap.docs.map(x=>[x.id,x.data()]));
+    const its=snap.docs.filter(x=>x.data().kind&&x.id!=='partners').map(x=>({...x.data(),id:x.id}));
+    const rs=migrate({me:docs.me||null,ta:docs.partner||null,rel:docs.rel||null,profile:docs.profile,items:its});
+    const ids=new Set(its.map(x=>x.id)),extra=S.items.filter(x=>!ids.has(x.id));
+    const pd=docs.partners;S={me:rs.me||S.me,ta:rs.ta||S.ta,rel:rs.rel||S.rel,items:[...its,...extra],ps:pd?.list||S.ps,cur:pd?.cur||S.cur};
+    if(!pd){const p=S.ps?.find(x=>x.id===S.cur);if(p){p.ta=S.ta;p.rel=S.rel}}
+    norm();
+    col=c;
+    for(const x of extra)await c.doc(x.id).set(x);
+    if(!docs.me&&S.me)await c.doc('me').set(S.me);
+    if(!docs.partner&&S.ta)await c.doc('partner').set(S.ta);
+    if(!docs.rel&&S.rel)await c.doc('rel').set(S.rel);
+    if(docs.profile)await c.doc('profile').delete();
+    if(!pd)await c.doc('partners').set({list:S.ps,cur:S.cur});
+    saveLocal();render();
+  }catch(e){col=null}
+}
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({realm:UI.realm,mq:$('miraQ').value,log:MIRA.log.slice(-10)}));
+const boot=d=>{if(d?.realm!=null){UI.realm=d.realm;realms.scrollLeft=UI.realm*realms.clientWidth}if(d?.mq)$('miraQ').value=d.mq;if(Array.isArray(d?.log))MIRA.log=d.log};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+
+applyWords();render();onScroll();
+{const seen=+(lsGet(msKey())||0),d=dayNo(),reached=MS.filter(m=>!m.yearly&&m.day<=d),hit=reached.filter(m=>m.day>seen).pop();
+ if(d)lsSet(msKey(),String(Math.max(seen,0,...reached.map(m=>m.day))));
+ if(hit&&seen)setTimeout(()=>{burstAt($('bond'),120);toast(t('reached')(msN(hit)))},700)}
+sync();
+window.claude?.use?.('sample').then(x=>{sample=x});
+}
+</script>
+</body>
+</html>

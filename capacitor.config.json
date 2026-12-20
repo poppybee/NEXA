@@ -1,0 +1,13 @@
+{
+  "appId": "com.nexa.app",
+  "appName": "NEXA",
+  "webDir": "www",
+  "backgroundColor": "#24264fff",
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": ["google.com", "apple.com"]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+node_modules/
+functions/node_modules/
+www/
+.DS_Store
+# native build outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+ios/App/build/
+ios/DerivedData/
+# Firebase native config files hold project identifiers; keep them out of git
+android/app/google-services.json
+ios/App/App/GoogleService-Info.plist
+.firebase/
+*.keystore
+*.jks
