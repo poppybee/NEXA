@@ -20,7 +20,7 @@ Node.js 24 or later is required (`node -v`).
 
 ## One-time setup
 
-1. **Pick the app ID.** Replace `com.nexa.app` in `capacitor.config.json`, in `android/app/build.gradle` (`applicationId`), and as the iOS bundle identifier in Xcode. You can't change it after the app is published.
+1. **Pick the app ID.** The app ID is `app.nexa.love` (chosen by Poppy). It is set in `capacitor.config.json`, `android/app/build.gradle` and the Xcode project. Do not change it after release.
 2. **Firebase**
    - Create a project at console.firebase.google.com.
    - Authentication > Sign-in method: enable **Google** and **Apple**.

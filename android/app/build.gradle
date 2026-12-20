@@ -8,10 +8,10 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "com.nexa.app"
+    namespace = "app.nexa.love"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.nexa.app"
+        applicationId "app.nexa.love"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode 1
         versionName "1.0"

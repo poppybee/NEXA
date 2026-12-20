@@ -1,4 +1,4 @@
-package com.nexa.app;
+package app.nexa.love;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
