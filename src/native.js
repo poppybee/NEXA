@@ -1,8 +1,7 @@
 // NEXA native bridge.
 // The app (app/index.html) is the same page as the claude.ai artifact. There it talks to
-// window.claude (db, user, sample). In the iOS/Android build this file provides the same
-// window.claude surface on top of Firebase: Google/Apple sign-in, Firestore sync and Juno
-// through the askJuno Cloud Function. The app itself does not need to know where it runs.
+// window.claude (db, user). In the iOS/Android build this file provides the same
+// window.claude surface on top of Firebase: Google/Apple sign-in and Firestore sync. The app itself does not need to know where it runs.
 import { Capacitor } from '@capacitor/core';
 import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
 import { initializeApp } from 'firebase/app';
@@ -11,19 +10,17 @@ import {
   signInWithCredential, signInWithPopup, signOut, GoogleAuthProvider, OAuthProvider,
 } from 'firebase/auth';
 import { initializeFirestore, persistentLocalCache, collection, doc, getDocs, setDoc, deleteDoc } from 'firebase/firestore';
-import { getFunctions, httpsCallable } from 'firebase/functions';
-import { firebaseConfig, functionsRegion } from './firebase-config.js';
+import { firebaseConfig } from './firebase-config.js';
 
 const native = Capacitor.isNativePlatform();
 const app = initializeApp(firebaseConfig);
 const auth = initializeAuth(app, { persistence: native ? indexedDBLocalPersistence : browserLocalPersistence });
 const fs = initializeFirestore(app, { localCache: persistentLocalCache() });
-const askJuno = httpsCallable(getFunctions(app, functionsRegion), 'askJuno', { timeout: 120000 });
 
 const zh = () => { try { return localStorage.getItem('nexa.lang') === 'zh'; } catch { return false; } };
 const W = {
-  en: { tag: 'Two lights, one sky.', sub: 'Sign in to keep your story safe on every device.', apple: 'Continue with Apple', google: 'Continue with Google', fine: 'We only use your account to save your data. Juno is an AI.', fail: 'Sign-in didn\'t finish. Please try again.', lang: '中文' },
-  zh: { tag: '两颗光，一片天。', sub: '登录后，故事会安全保存在你的每台设备上。', apple: '通过 Apple 继续', google: '通过 Google 继续', fine: '账号只用来保存你的数据。Juno 是 AI。', fail: '登录没有完成，请再试一次。', lang: 'English' },
+  en: { tag: 'Two lights, one sky.', sub: 'Sign in to keep your story safe on every device.', apple: 'Continue with Apple', google: 'Continue with Google', fine: 'We only use your account to save your data. ', fail: 'Sign-in didn\'t finish. Please try again.', lang: '中文' },
+  zh: { tag: '两颗光，一片天。', sub: '登录后，故事会安全保存在你的每台设备上。', apple: '通过 Apple 继续', google: '通过 Google 继续', fine: '账号只用来保存你的数据。', fail: '登录没有完成，请再试一次。', lang: 'English' },
 };
 const w = k => W[zh() ? 'zh' : 'en'][k];
 
@@ -129,19 +126,6 @@ function collectionFor(path) {
   };
 }
 
-async function sample(messages, opts = {}) {
-  try {
-    const r = await askJuno({ messages });
-    const text = r.data?.text || '';
-    opts.onText?.({ text });
-    return { text };
-  } catch (e) {
-    const code = String(e?.code || '');
-    const err = new Error(e?.message || 'failed');
-    err.code = code.includes('resource-exhausted') ? 'rate_limited' : code.includes('unauthenticated') ? 'not_granted' : 'failed';
-    throw err;
-  }
-}
 
 window.claude = {
   get account() {
@@ -152,7 +136,6 @@ window.claude = {
     await signedIn;
     if (name === 'user') return { id: async () => user.uid };
     if (name === 'db') return { collection: collectionFor };
-    if (name === 'sample') return sample;
     return null;
   },
 };

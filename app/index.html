@@ -293,6 +293,7 @@ body.bar .realm{padding-top:calc(90px + env(safe-area-inset-top,0px))}
 .gear svg{width:17px;height:17px}
 .askwrap{width:min(340px,calc(100% - 96px))}
 .askwrap.min{right:46px}
+body.nojuno .who{left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top,0px))}
 </style>
 </head>
 <body>
@@ -438,7 +439,7 @@ body.bar .realm{padding-top:calc(90px + env(safe-area-inset-top,0px))}
       <button class="srow link2" data-edit="me"><span data-t="sEditMe"></span><span>›</span></button>
       <button class="srow link2" data-edit="ta"><span data-t="sEditTa"></span><span>›</span></button>
     </div>
-    <div class="sgroup"><div class="sh">Juno <i class="ai">AI</i></div>
+    <div class="sgroup" id="setJuno"><div class="sh">Juno <i class="ai">AI</i></div>
       <div class="srow"><span data-t="sStyle"></span><div class="modes" style="margin:0"><button data-mode="scholar" data-t="science"></button><button data-mode="mystic" data-t="stars"></button></div></div>
       <div class="srow"><label for="setBar" data-t="sBar"></label><input type="checkbox" class="switch" id="setBar"></div>
       <div class="srow"><span class="mute" data-t="sJunoNote"></span></div>
@@ -497,6 +498,8 @@ const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>ymd(new Date());
 const parse=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,(b||1)-1,c||1)};
 const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+// Juno (AI Q&A) is switched off for now, as Poppy asked. Set to true to bring it back.
+const JUNO=false;
 const RM0=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
@@ -1026,8 +1029,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if($('mira').classList.conta
 $('mira').addEventListener('click',e=>{const c=e.target.closest('[data-mq]');if(c)miraAsk(c.dataset.mq)});
 document.addEventListener('click',e=>{const m=e.target.closest('[data-mode]');if(m){MIRA.mode=m.dataset.mode;lsSet('nexa.mode',MIRA.mode);miraRender()}});
 const askHint=()=>{const h=t('hints')[Math.min(UI.realm,5)];$('fabS').innerHTML='<em>Juno</em> · '+esc(h);$('fab').setAttribute('aria-label','Juno: '+h)};
-const setFold=min=>{$('askwrap').classList.toggle('min',min);document.body.classList.toggle('bar',!min);lsSet('nexa.askmin',min?'1':null);if($('setBar'))$('setBar').checked=!min};
-setFold(lsGet('nexa.askmin')==='1');
+const setFold=min=>{$('askwrap').classList.toggle('min',min);document.body.classList.toggle('bar',!min);if(JUNO)lsSet('nexa.askmin',min?'1':null);if($('setBar'))$('setBar').checked=!min};
+setFold(JUNO?lsGet('nexa.askmin')==='1':true);
+if(!JUNO){$('askwrap').hidden=true;$('mira').hidden=true;$('setJuno').hidden=true;document.body.classList.add('nojuno')}
 $('fold').addEventListener('click',()=>setFold(true));
 $('fab').addEventListener('click',()=>{if($('askwrap').classList.contains('min')){setFold(false);return}burstAt($('fab'),18);miraOpen(true)});
 
@@ -1152,7 +1156,7 @@ applyWords();render();onScroll();
  if(d)lsSet(msKey(),String(Math.max(seen,0,...reached.map(m=>m.day))));
  if(hit&&seen)setTimeout(()=>{burstAt($('bond'),120);toast(t('reached')(msN(hit)))},700)}
 sync();
-window.claude?.use?.('sample').then(x=>{sample=x});
+if(JUNO)window.claude?.use?.('sample').then(x=>{sample=x});
 }
 </script>
 </body>

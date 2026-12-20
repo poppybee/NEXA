@@ -8,5 +8,3 @@ export const firebaseConfig = {
   messagingSenderId: 'REPLACE_ME',
   appId: 'REPLACE_ME',
 };
-// Region of the askJuno Cloud Function (functions/index.js).
-export const functionsRegion = 'us-central1';
