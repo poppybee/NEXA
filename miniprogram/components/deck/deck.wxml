@@ -1,0 +1,13 @@
+<wxs module="drag" src="./deck.wxs" />
+<view class="deck {{zh ? 'zh' : ''}}" style="height:{{height}}px">
+  <view class="card back">
+    <view class="lbl">{{back.lbl}}</view>
+    <view class="txt">{{back.txt}}</view>
+  </view>
+  <view wx:for="{{front}}" wx:key="k" class="card {{flying === 1 ? 'right' : flying === -1 ? 'left' : ''}}"
+    bindtouchstart="{{drag.start}}" bindtouchmove="{{drag.move}}" bindtouchend="{{drag.end}}" bindtouchcancel="{{drag.end}}" bindtap="onTap">
+    <view class="lbl">{{item.lbl}}</view>
+    <view class="txt">{{item.txt}}</view>
+    <view class="sw"><text>{{left}}</text><text>{{right}}</text></view>
+  </view>
+</view>

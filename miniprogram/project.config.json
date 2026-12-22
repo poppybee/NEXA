@@ -1,0 +1,24 @@
+{
+  "description": "NEXA WeChat mini program. Replace appid with the real AppID after registering.",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "nexa",
+  "libVersion": "3.7.0",
+  "miniprogramRoot": "./",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "minifyWXML": true,
+    "urlCheck": true
+  },
+  "packOptions": {
+    "ignore": [
+      { "type": "file", "value": "package.json" },
+      { "type": "file", "value": "README.md" },
+      { "type": "folder", "value": "test" }
+    ],
+    "include": []
+  }
+}
