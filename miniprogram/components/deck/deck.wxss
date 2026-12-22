@@ -1,0 +1,10 @@
+.deck{font-variant-numeric:lining-nums;position:relative;margin-top:4px}
+.card{position:absolute;left:0;right:0;top:0;bottom:0;box-sizing:border-box;border-radius:28px;padding:22px;display:flex;flex-direction:column;justify-content:center;color:#fffaf2;background:linear-gradient(160deg,rgba(214,198,232,.5),rgba(92,74,146,.72));border:1px solid rgba(255,255,255,.28);text-shadow:0 1px 10px rgba(40,30,90,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.back{transform:scale(.94) translateY(12px);opacity:.5}
+.back .txt,.back .lbl{opacity:0}
+.right{transform:translateX(130%) rotate(18deg);opacity:0}
+.left{transform:translateX(-130%) rotate(-18deg);opacity:0}
+.lbl{font-size:12px;color:#ffd98a;letter-spacing:.06em;margin-bottom:6px}
+.txt{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;line-height:1.25;font-weight:500}
+.zh .txt{font-family:"Cormorant Garamond","Songti SC","Noto Serif SC",serif;font-size:23px;line-height:1.35}
+.sw{position:absolute;bottom:14px;left:22px;right:22px;display:flex;justify-content:space-between;font-size:12px;color:rgba(255,250,242,.82)}

@@ -1,0 +1,207 @@
+<canvas type="2d" id="sky" class="sky" />
+
+<view class="app {{zh ? 'zh' : 'en'}} {{motion ? '' : 'still'}}">
+  <swiper class="realms" style="-webkit-mask-image:linear-gradient(180deg,transparent {{headH - 14}}px,#000 {{headH + 2}}px);mask-image:linear-gradient(180deg,transparent {{headH - 14}}px,#000 {{headH + 2}}px)" current="{{realm}}" duration="{{motion ? 420 : 0}}" bindchange="onSwiper">
+
+    <!-- Today -->
+    <swiper-item><scroll-view class="realm" scroll-y enhanced show-scrollbar="{{false}}"><view class="wrap" style="padding-top:{{headH}}px;padding-bottom:{{safeB + 104}}px">
+      <view class="hello">{{hello}}</view>
+      <view class="bond" bindtouchstart="holdStart" bindtouchmove="holdMove" bindtouchend="holdEnd" bindtouchcancel="holdEnd" aria-role="button" aria-label="{{w.holdHint}}">
+        <view class="ring {{holding ? 'on' : ''}}" />
+        <view class="orb" style="left:{{50 - orbs.gap}}%;--c:{{orbs.meC}}"><view class="halo" /><view class="ball">{{orbs.me}}</view></view>
+        <view class="orb late" style="left:{{50 + orbs.gap}}%;--c:{{orbs.taC}}"><view class="halo" /><view class="ball">{{orbs.ta}}</view></view>
+      </view>
+      <view class="days"><view class="n">{{dayN}}</view><view class="k">{{dayK}}</view></view>
+      <view class="hint">{{w.holdHint}}</view>
+
+      <view wx:if="{{!met}}" class="glass gap">
+        <view class="serif big">{{w.beginT}}</view>
+        <view class="mute">{{w.beginS}}</view>
+        <view class="inline">
+          <picker class="grow" mode="date" value="{{beginDate}}" end="{{today}}" bindchange="onBeginDate"><view class="field">{{beginDate}}</view></picker>
+          <input class="field grow" data-k="name" value="{{inputs.name}}" placeholder="{{w.theirName}}" placeholder-class="ph" maxlength="30" bindinput="onInput" bindconfirm="begin" />
+        </view>
+        <view class="btn wide" bindtap="begin">{{w.begin}}</view>
+        <view class="mute small center">{{w.localNote}}</view>
+      </view>
+      <view wx:else class="glass gap">
+        <view class="path">
+          <view class="rail" /><view class="lit" style="width:{{path.at}}%" />
+          <view wx:for="{{path.nodes}}" wx:key="left" class="node {{item.on ? 'on' : ''}} {{index === 0 ? 'first' : index === 5 ? 'last' : ''}}" style="left:{{item.left}}%"><view class="nl">{{item.a}}<view wx:if="{{item.b}}">{{item.b}}</view></view></view>
+          <view class="you" style="left:{{path.at}}%" />
+        </view>
+        <view class="serif big">{{chapT}}</view>
+        <view class="mute">{{chapS}}</view>
+      </view>
+
+      <view class="h3">{{w.nowT}}</view>
+      <view class="focus" data-go="{{focus.go}}" bindtap="go"><view class="spark" /><view class="grow"><view class="b">{{focus.t}}</view><view class="mute">{{focus.s}}</view></view></view>
+
+      <view class="h3">{{w.horizonT}}</view>
+      <view wx:if="{{horizon.length}}" class="grid two"><view wx:for="{{horizon}}" wx:key="id" class="star"><view class="serif num">{{item.b}}</view><view class="mute small">{{item.l}}</view></view></view>
+      <view wx:else class="empty">{{w.horizonEmpty}}</view>
+
+      <view class="h3">{{w.glanceT}}</view>
+      <view class="grid three"><view wx:for="{{glance}}" wx:key="go" class="tile" data-go="{{item.go}}" bindtap="go"><view class="serif num">{{item.b}}</view><view class="mute small">{{item.l}}</view></view></view>
+
+      <view class="h3">{{w.whisperT}}<text class="aside">{{w.tapSwap}}</text></view>
+      <deck list="{{whisper}}" index="{{deckW}}" zh="{{zh}}" left="{{w.swipe}}" tap bindswipe="nextWhisper" />
+    </view></scroll-view></swiper-item>
+
+    <!-- Know -->
+    <swiper-item><scroll-view class="realm" scroll-y enhanced show-scrollbar="{{false}}"><view class="wrap" style="padding-top:{{headH}}px;padding-bottom:{{safeB + 104}}px">
+      <view class="h2">{{w.knowT}}</view><view class="sub">{{w.knowS}}</view>
+      <view class="seg"><view class="{{tier === 0 ? 'on' : ''}}" data-tier="0" bindtap="setTier">{{w.tier0}}</view><view class="{{tier === 1 ? 'on' : ''}}" data-tier="1" bindtap="setTier">{{w.tier1}}</view></view>
+      <view class="map" style="height:{{map.h}}px">
+        <view wx:for="{{map.lines}}" wx:key="index" class="ln" style="left:{{item.x}}px;top:{{item.y}}px;width:{{item.w}}px;transform:rotate({{item.r}}deg)" />
+        <view wx:for="{{map.stars}}" wx:key="id" class="st lv{{item.lv}}" style="left:{{item.x}}px;top:{{item.y}}px" data-q="{{item.id}}" bindtap="openQ"><view class="sd" /></view>
+      </view>
+      <view class="prog"><view class="serif pn">{{prog}}</view><view class="mute grow">{{progS}}</view></view>
+      <view wx:for="{{qs}}" wx:key="id" class="q" data-q="{{item.id}}" bindtap="openQ"><view class="dot lv{{item.lv}}" /><view class="grow">{{item.q}}</view><view class="mute small">{{item.who}}</view></view>
+    </view></scroll-view></swiper-item>
+
+    <!-- Dates -->
+    <swiper-item><scroll-view class="realm" scroll-y enhanced show-scrollbar="{{false}}"><view class="wrap" style="padding-top:{{headH}}px;padding-bottom:{{safeB + 104}}px">
+      <view class="h2">{{w.datesT}}</view><view class="sub">{{dateSub}}</view>
+      <deck id="ideaDeck" list="{{ideas}}" index="{{deckI}}" zh="{{zh}}" height="{{210}}" left="{{w.pass}}" right="{{w.plan}}" bindswipe="onIdea" />
+      <view class="choose"><view class="round" data-dir="-1" bindtap="flyIdea" aria-role="button" aria-label="{{w.pass}}">✕</view><view class="round yes" data-dir="1" bindtap="flyIdea" aria-role="button" aria-label="{{w.plan}}">✦</view></view>
+      <view class="inline"><input class="field grow" data-k="date" value="{{inputs.date}}" placeholder="{{w.ownPlan}}" placeholder-class="ph" maxlength="80" bindinput="onInput" bindconfirm="addCustom" /><view class="btn" bindtap="addCustom">{{w.add}}</view></view>
+      <view class="h3">{{w.lanternsT}}<text class="aside">{{w.lanternsS}}</text></view>
+      <view wx:for="{{planned}}" wx:key="id" class="lantern" data-id="{{item.id}}" bindtap="openDate"><view class="lamp" /><view class="grow"><view class="b">{{item.t}}</view><view class="mute small">{{item.s}}</view></view></view>
+      <view wx:if="{{!planned.length}}" class="empty">{{w.noLanterns}}</view>
+      <view class="h3">{{w.logT}}<text class="aside">{{logS}}</text></view>
+      <view wx:for="{{memories}}" wx:key="id" class="lantern" data-id="{{item.id}}" bindtap="openDate"><view class="lamp cool" /><view class="grow"><view class="b">{{item.t}}</view><view class="mute small">{{item.s}}</view></view></view>
+      <view wx:if="{{!memories.length}}" class="empty">{{w.logEmpty}}</view>
+    </view></scroll-view></swiper-item>
+
+    <!-- Bond -->
+    <swiper-item><scroll-view class="realm" scroll-y enhanced show-scrollbar="{{false}}"><view class="wrap" style="padding-top:{{headH}}px;padding-bottom:{{safeB + 104}}px">
+      <view class="h2">{{bondT}}</view><view class="sub">{{bondS}}</view>
+      <view class="glass">
+        <view class="pillars"><view wx:for="{{pillars}}" wx:key="l" class="pillar">
+          <view class="track" data-i="{{index}}" catchtouchstart="pillarStart" catchtouchmove="pillarMove" aria-role="slider" aria-label="{{item.l}} {{item.v}} / 5"><view class="fill" style="height:{{item.v * 20}}%" /><view class="val">{{item.v}}</view></view>
+          <view class="mute small">{{item.l}}</view>
+        </view></view>
+        <view wx:if="{{trend.length}}" class="trend"><view wx:for="{{trend}}" wx:key="id" style="height:{{item.h}}px" /></view>
+        <input class="field" data-k="good" value="{{inputs.good}}" placeholder="{{w.ciGood}}" placeholder-class="ph" maxlength="140" bindinput="onInput" />
+        <input class="field sp" data-k="need" value="{{inputs.need}}" placeholder="{{w.ciNeed}}" placeholder-class="ph" maxlength="140" bindinput="onInput" />
+        <view class="btn wide" bindtap="saveCheck">{{w.keepThis}}</view>
+      </view>
+      <view class="after"><view wx:for="{{checks}}" wx:key="id" class="lantern"><view class="lamp cool" /><view class="grow"><view class="b">{{item.t}}</view><view class="mute small">{{item.s}}</view></view><view class="x" data-id="{{item.id}}" bindtap="del" aria-role="button" aria-label="{{w.sheet.letGo}}">×</view></view></view>
+      <view class="h3">{{w.jarT}}<text class="aside">{{w.jarS}}</text></view>
+      <view class="jar {{shake ? 'shake' : ''}}" bindtap="shakeJar" aria-role="button" aria-label="{{w.jar}}">
+        <view class="jglow" style="opacity:{{jar.glow}}" /><view class="glassjar" />
+        <view wx:for="{{jar.dots}}" wx:key="index" class="jdot" style="left:{{item.x}}px;top:{{item.y}}px;width:{{item.d}}px;height:{{item.d}}px;animation-duration:{{item.t}}s" />
+      </view>
+      <view class="center small">{{jar.label}}</view>
+      <view class="reveal">{{reveal}}</view>
+      <view class="inline"><input class="field grow" data-k="thanks" value="{{inputs.thanks}}" placeholder="{{w.thankIn}}" placeholder-class="ph" maxlength="140" bindinput="onInput" bindconfirm="addThanks" /><view class="btn" bindtap="addThanks">{{w.drop}}</view></view>
+    </view></scroll-view></swiper-item>
+
+    <!-- Celebrate -->
+    <swiper-item><scroll-view class="realm" scroll-y enhanced show-scrollbar="{{false}}"><view class="wrap" style="padding-top:{{headH}}px;padding-bottom:{{safeB + 104}}px">
+      <view class="h2">{{w.celT}}</view><view class="sub">{{w.celS}}</view>
+      <view class="grid three"><view wx:for="{{medals}}" wx:key="i" class="medal {{item.open ? 'open' : ''}} {{item.sel ? 'sel' : ''}}" data-i="{{item.i}}" bindtap="pickMedal"><view class="face">{{item.face}}</view><view class="mn">{{item.n}}</view><view class="mute small">{{item.s}}</view></view></view>
+      <view wx:if="{{nudge}}" class="glass gap"><view class="serif mid">{{nudge.t}}</view><view class="mute">{{nudge.s}}</view></view>
+      <view class="gap">
+        <block wx:if="{{pool.length}}">
+          <deck id="surDeck" list="{{pool}}" index="{{deckS}}" zh="{{zh}}" left="{{w.pass}}" right="{{w.plan}}" bindswipe="onSurprise" />
+          <view class="choose"><view class="round" data-dir="-1" bindtap="flySurprise" aria-role="button" aria-label="{{w.pass}}">✕</view><view class="round yes" data-dir="1" bindtap="flySurprise" aria-role="button" aria-label="{{w.plan}}">✦</view></view>
+        </block>
+        <view wx:else class="glass"><view class="gold small">{{w.sealT}}</view><view class="serif mid">{{sealed}}</view></view>
+      </view>
+      <view class="h3">{{w.surT}}<text class="aside">{{w.surS}}</text></view>
+      <view wx:for="{{surprises}}" wx:key="id" class="lantern"><view class="lamp gift {{item.done ? 'cool' : ''}}" /><view class="grow"><view class="b">{{item.t}}</view><view class="mute small">{{item.s}}</view></view><view wx:if="{{!item.done}}" class="pill" data-id="{{item.id}}" bindtap="give">{{w.given}}</view><view class="x" data-id="{{item.id}}" bindtap="del" aria-role="button" aria-label="{{w.sheet.letGo}}">×</view></view>
+      <view wx:if="{{!surprises.length}}" class="empty">{{w.surEmpty}}</view>
+      <view class="h3">{{w.daysT}}</view>
+      <view wx:for="{{days}}" wx:key="id" class="lantern"><view class="lamp {{item.auto ? 'cool' : ''}}" /><view class="grow"><view class="b">{{item.t}}</view><view class="mute small">{{item.s}}</view></view><view wx:if="{{!item.auto}}" class="x" data-id="{{item.id}}" bindtap="del" aria-role="button" aria-label="{{w.sheet.letGo}}">×</view></view>
+      <view wx:if="{{!days.length}}" class="empty">{{w.daysEmpty}}</view>
+      <view class="inline"><input class="field grow" data-k="day" value="{{inputs.day}}" placeholder="{{w.dayT}}" placeholder-class="ph" maxlength="60" bindinput="onInput" bindconfirm="addDay" /><picker mode="date" value="{{dayDate}}" bindchange="onDayDate"><view class="field">{{dayDate}}</view></picker><view class="btn" bindtap="addDay">{{w.add}}</view></view>
+    </view></scroll-view></swiper-item>
+
+    <!-- Us -->
+    <swiper-item><scroll-view class="realm" scroll-y enhanced show-scrollbar="{{false}}"><view class="wrap" style="padding-top:{{headH}}px;padding-bottom:{{safeB + 104}}px">
+      <view class="h2">{{w.soulsT}}</view><view class="sub">{{w.soulsS}}</view>
+      <view class="h3 near">{{w.peopleT}}<text class="aside">{{peopleS}}</text></view>
+      <view class="grid three">
+        <view wx:for="{{ps}}" wx:key="id" class="person {{item.on ? 'on' : ''}}" data-id="{{item.id}}" bindtap="pickPerson"><view class="ball sm" style="--c:{{item.c}}">{{item.ini}}</view><view class="mn cut">{{item.n}}</view><view class="mute tiny">{{item.a}}</view><view class="mute tiny">{{item.b}}</view></view>
+        <view wx:if="{{canAdd}}" class="person" bindtap="addPerson"><view class="plus">+</view><view class="mn">{{w.addP}}</view></view>
+      </view>
+      <view class="gap"><view wx:for="{{souls}}" wx:key="who" class="soul" data-who="{{item.who}}" bindtap="editSoul"><view class="ball md" style="--c:{{item.color}}">{{item.ini}}</view><view class="grow"><view class="serif mid">{{item.name}}</view><view class="mute small">{{item.meta}}</view><view wx:if="{{item.bio}}" class="small">{{item.bio}}</view></view></view></view>
+      <view class="h3">{{w.sharedT}}<text wx:if="{{qa.length}}" class="aside">{{w.fromKnow}}</text></view>
+      <view wx:for="{{qa}}" wx:key="id" class="qa" data-q="{{item.id}}" bindtap="openQ"><view class="gold b">{{item.q}}</view><view wx:if="{{item.me}}"><text class="mute small">{{item.meN}}  </text>{{item.me}}</view><view wx:if="{{item.ta}}"><text class="mute small">{{item.taN}}  </text>{{item.ta}}</view></view>
+      <view wx:if="{{!qa.length}}" class="empty">{{w.qaEmpty}}</view>
+      <view class="h3">{{littleT}}</view>
+      <view class="chips"><view wx:for="{{cats}}" wx:key="k" class="pill {{item.on ? 'on' : ''}}" data-k="{{item.k}}" bindtap="setCat">{{item.l}}</view></view>
+      <view class="inline"><input class="field grow" data-k="note" value="{{inputs.note}}" placeholder="{{w.noteIn}}" placeholder-class="ph" maxlength="140" bindinput="onInput" bindconfirm="addNote" /><view class="btn" bindtap="addNote">{{w.keep}}</view></view>
+      <view class="chips gap"><view wx:for="{{notes}}" wx:key="id" class="shard"><text class="gold tiny">{{item.c}}</text><text class="st-t">{{item.t}}</text><view class="x" data-id="{{item.id}}" bindtap="del" aria-role="button" aria-label="{{w.sheet.letGo}}">×</view></view></view>
+      <view wx:if="{{!notes.length}}" class="empty">{{w.notesEmpty}}</view>
+    </view></scroll-view></swiper-item>
+  </swiper>
+
+  <view class="top" style="top:{{top}}px;height:{{barH}}px;padding-right:{{sideW}}px">
+    <view class="gear" bindtap="openSettings" aria-role="button" aria-label="{{w.settings}}" />
+    <view class="who" data-go="5" bindtap="go"><view class="ball xs" style="--c:{{who.c}}">{{who.ini}}</view><view class="cut">{{w.withW}} <text class="wn">{{who.n}}</text> · {{who.s}}</view></view>
+  </view>
+
+  <view class="nav" style="bottom:{{safeB + 14}}px"><view class="dots"><view wx:for="{{realms}}" wx:key="index" class="dt {{realm === index ? 'on' : ''}}" data-go="{{index}}" bindtap="go" aria-role="button" aria-label="{{item}}"><view class="pt" /><text wx:if="{{realm === index}}">{{item}}</text></view></view></view>
+
+  <!-- Settings -->
+  <view class="veil {{settingsOn ? 'open' : ''}}" bindtap="closeSettings" catchtouchmove="noop" />
+  <view class="panel {{settingsOn ? 'open' : ''}}">
+    <view class="ptop"><view class="h2">{{w.setT}}</view><view class="x lg" bindtap="closeSettings" aria-role="button" aria-label="{{w.close}}">×</view></view>
+    <scroll-view class="pscroll" scroll-y enhanced show-scrollbar="{{false}}"><view style="padding-bottom:{{safeB + 24}}px">
+      <view class="group"><view class="sh">{{w.sLang}}</view>
+        <view class="srow"><text>{{w.sLangL}}</text><view class="seg"><view class="{{zh ? '' : 'on'}}" data-lang="en" bindtap="setLang">English</view><view class="{{zh ? 'on' : ''}}" data-lang="zh" bindtap="setLang">中文</view></view></view>
+      </view>
+      <view class="group"><view class="sh">{{w.sStory}}</view>
+        <picker mode="date" value="{{met || today}}" end="{{today}}" bindchange="onSetMet"><view class="srow"><text>{{w.sMet}}</text><text class="mute">{{metLabel}} ›</text></view></picker>
+        <view class="srow"><text>{{w.sChapter}}</text><text class="mute">{{setChap}}</text></view>
+        <view class="srow" data-who="me" bindtap="editSoul"><text>{{w.sEditMe}}</text><text>›</text></view>
+        <view class="srow" data-who="ta" bindtap="editSoul"><text>{{w.sEditTa}}</text><text>›</text></view>
+      </view>
+      <view class="group"><view class="sh">{{w.sDisplay}}</view>
+        <view class="srow"><text class="grow">{{w.sMotion}}</text><switch checked="{{motion}}" color="#ffd98a" bindchange="setMotion" /></view>
+      </view>
+      <view class="group"><view class="sh">{{w.sData}}</view>
+        <view class="srow"><text class="mute">{{w.saved}}</text></view>
+        <view class="srow" bindtap="copyData"><text>{{w.sCopy}}</text><text>›</text></view>
+        <view class="srow" bindtap="openRestore"><text>{{w.sRestore}}</text><text>›</text></view>
+        <view class="srow warn" bindtap="erase"><text>{{armErase ? w.sErase2 : w.sErase}}</text></view>
+      </view>
+      <view class="group"><view class="sh">{{w.sAbout}}</view>
+        <view class="srow"><text>NEXA</text><text class="mute">1.0.0</text></view>
+        <view class="srow"><text class="mute">{{w.aboutT}}</text></view>
+      </view>
+    </view></scroll-view>
+  </view>
+
+  <!-- One sheet for every edit -->
+  <view class="veil over {{sheetOn ? 'open' : ''}}" bindtap="closeSheet" catchtouchmove="noop" />
+  <view wx:if="{{sheet}}" class="panel sheet over open">
+    <scroll-view class="sscroll" scroll-y enhanced show-scrollbar="{{false}}">
+      <view wx:if="{{sheet.over}}" class="mute">{{sheet.over}}</view>
+      <view class="h4">{{sheet.title}}</view>
+      <view wx:if="{{sheet.kind === 'restore'}}" class="mute">{{sheet.note}}</view>
+      <view wx:for="{{sheet.fields}}" wx:key="k">
+        <view class="label">{{item.label}}</view>
+        <view wx:if="{{item.type === 'color'}}" class="swatches"><view wx:for="{{colors}}" wx:for-item="c" wx:for-index="ci" wx:key="*this" class="{{c === item.value ? 'on' : ''}}" style="background:{{c}};box-shadow:0 0 12px {{c}}" data-i="{{index}}" data-v="{{c}}" bindtap="onFieldPick" /></view>
+        <view wx:elif="{{item.type === 'rate'}}" class="rate"><view wx:for="{{5}}" wx:for-item="n" wx:for-index="ni" wx:key="*this" class="{{ni < item.value ? 'on' : ''}}" data-i="{{index}}" data-v="{{ni + 1}}" bindtap="onFieldPick" aria-role="button" aria-label="{{ni + 1}} / 5">✦</view></view>
+        <view wx:elif="{{item.type === 'date'}}" class="inline flat"><picker class="grow" mode="date" value="{{item.value || today}}" end="{{item.open ? '2100-12-31' : today}}" start="1900-01-01" data-i="{{index}}" bindchange="onFieldDate"><view class="field {{item.value ? '' : 'ph'}}">{{item.value || 'YYYY-MM-DD'}}</view></picker><view wx:if="{{item.value && item.k !== 'met'}}" class="x lg" data-i="{{index}}" bindtap="clearField">×</view></view>
+        <picker wx:elif="{{item.type === 'lang'}}" range="{{langs}}" value="{{item.at}}" data-i="{{index}}" bindchange="onFieldLang"><view class="field">{{langs[item.at]}}</view></picker>
+        <textarea wx:elif="{{item.type === 'area'}}" class="field area" value="{{item.value}}" placeholder="{{item.ph || ''}}" placeholder-class="ph" maxlength="{{item.max || 1000}}" data-k="{{item.k}}" bindinput="onField" disable-default-padding show-confirm-bar="{{false}}" />
+        <input wx:else class="field" value="{{item.value}}" placeholder="{{item.ph || ''}}" placeholder-class="ph" maxlength="{{item.max || 140}}" data-k="{{item.k}}" bindinput="onField" />
+        <view wx:if="{{item.note}}" class="mute small sp">{{item.note}}</view>
+      </view>
+      <view wx:if="{{sheet.note && sheet.kind !== 'restore'}}" class="mute small sp">{{sheet.note}}</view>
+      <view class="acts" style="padding-bottom:{{safeB + 8}}px">
+        <view wx:if="{{sheet.del}}" class="btn ghost" bindtap="deleteSheet">{{sheet.del}}</view>
+        <view wx:if="{{sheet.remove}}" class="btn ghost" bindtap="removePerson">{{armRemove ? w.removeP2 : w.removeP}}</view>
+        <view class="btn ghost grow" bindtap="closeSheet">{{w.sheet.close}}</view>
+        <view class="btn grow" bindtap="saveSheet">{{w.sheet.save}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="toast {{toastOn ? 'on' : ''}}" style="bottom:{{safeB + 84}}px">{{toast}}</view>
+</view>
